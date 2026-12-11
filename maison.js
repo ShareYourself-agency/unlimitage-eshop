@@ -15,6 +15,11 @@ document.querySelectorAll('[data-products]').forEach(function(el){
   var n=+el.dataset.products,skip=el.dataset.skip||'',ids=el.dataset.ids?el.dataset.ids.split(','):null,list=ids?ids.map(byId):P.filter(function(p){return p[0]!==skip}).slice(0,n);
   el.innerHTML=list.map(card).join('');
 });
+var fg=document.querySelector('[data-favgrid]');
+function fgrid(first){if(!fg)return;var l=fav.map(byId).filter(Boolean);fg.innerHTML=l.map(card).join('');if(!first)fg.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')});
+  document.querySelectorAll('[data-favempty]').forEach(function(e){e.style.display=l.length?'none':''});document.querySelectorAll('[data-favfull]').forEach(function(e){e.style.display=l.length?'':'none'});
+  var n=document.querySelector('[data-favn]');if(n)n.textContent=l.length+(l.length===1?' kousek':l.length>1&&l.length<5?' kousky':' kousků');prices()}
+fgrid(1);
 
 /* menu, hledání, košík, oblíbené, hlídání ceny */
 var X='<button type="button" class="x" data-close aria-label="Zavřít">×</button>';
@@ -24,7 +29,7 @@ ui.innerHTML='<div class="ov" data-close></div>'+
 '<button type="button" class="ms" data-open="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>Hledat značku nebo model</button>'+
 '<h5>Nakupovat</h5><a href="maison-kategorie.html">Nově naskladněno</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="maison-kategorie.html">Hodinky a šperky</a><a href="maison-zakazka.html">Na zakázku</a>'+
 '<h5>Značky</h5><div class="tg"><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Rolex</a><a href="maison-kategorie.html">Cartier</a><a href="maison-kategorie.html">Prada</a><a href="maison-kategorie.html">Saint Laurent</a><a href="maison-kategorie.html">Všechny značky</a></div>'+
-'<h5>Unlimitage</h5><a href="#" data-open="fav">Oblíbené</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">O nás</a><a href="maison-butik.html">Butik a kontakt</a>'+
+'<h5>Unlimitage</h5><a href="maison-oblibene.html">Oblíbené</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">O nás</a><a href="maison-butik.html">Butik a kontakt</a>'+
 '<h5>Jazyk a měna</h5><div class="sw sn"><a class="on" data-lang="cs">Česky</a><a data-lang="en">English</a><a data-lang="pl">Polski</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div>'+
 '</div></aside>'+
 '<div class="sp" id="p-search"><div class="in"><div class="h sn"><span>Hledání</span>'+X+'</div><input id="q" type="search" placeholder="Hledat značku nebo model" autocomplete="off" aria-label="Hledat"><div class="tg" id="qt"><a>Birkin</a><a>Kelly</a><a>Classic Flap</a><a>Lady Dior</a><a>Louis Vuitton</a><a>Gucci</a></div><div class="rs" id="qr"></div></div></div>'+
@@ -47,13 +52,14 @@ function count(){document.querySelectorAll('[data-cc]').forEach(function(e){e.te
   document.querySelectorAll('[data-fav]').forEach(function(b){var on=fav.indexOf(b.dataset.fav)>-1;b.classList.toggle('on',on);var s=b.querySelector('span');if(s)s.textContent=on?'V oblíbených':'Do oblíbených'})}
 function total(l,btn){var t=l.reduce(function(s,p){return s+p[3]},0);return '<div class="sum"><div><span class="sn">Doprava</span><span>Pojištěná, zdarma</span></div><div class="t"><span class="sn">Celkem</span><span data-czk="'+t+'"></span></div>'+btn+'<p>Platba okamžitým převodem, bankovním převodem nebo kartou online.</p></div>'}
 function draw(){var c=document.getElementById('ci'),l=cart.map(byId).filter(Boolean);
-  c.innerHTML=l.length?l.map(function(p){return row(p,'rm')}).join('')+total(l,'<a class="dsc fill" href="maison-pokladna.html">Pokračovat k objednávce</a><button type="button" class="dsc" data-close>Pokračovat v nákupu</button>'):'<div class="em"><p>Košík je zatím prázdný.</p><a class="dsc" href="maison-kategorie.html">Nově naskladněno</a></div>';
+  c.innerHTML=l.length?l.map(function(p){return row(p,'rm')}).join('')+total(l,'<a class="dsc fill" href="maison-kosik.html">Zobrazit košík</a><button type="button" class="dsc" data-close>Pokračovat v nákupu</button>'):'<div class="em"><p>Košík je zatím prázdný.</p><a class="dsc" href="maison-kategorie.html">Nově naskladněno</a></div>';
   var s=document.querySelector('[data-summary]');if(s){var sl=l.length?l:[P[1]];s.innerHTML=sl.map(function(p){return row(p)}).join('')+total(sl,'<button class="dsc fill" type="submit">Odeslat objednávku</button>')}
+  var cp=document.querySelector('[data-cartpage]');if(cp){cp.innerHTML=l.length?'<div class="cl">'+l.map(function(p){return '<div class="cr"><a class="im" href="maison-produkt.html"><img src="img/c-'+p[0]+'.webp" alt=""></a><div><b class="sn">'+p[1]+'</b><span>'+p[2]+'</span><small>Jediný kus · skladem v butiku</small><button type="button" class="ul" data-rm="'+p[0]+'">Odebrat</button></div><em data-czk="'+p[3]+'"></em></div>'}).join('')+'</div><aside class="sm"><h3>Souhrn</h3>'+total(l,'<a class="dsc fill" href="maison-pokladna.html">Pokračovat k objednávce</a><a class="dsc" href="maison-kategorie.html">Pokračovat v nákupu</a>')+'</aside>':'<div class="fe"><p>Košík je zatím prázdný.</p><a class="dsc fill" href="maison-kategorie.html">Prohlédnout nabídku</a></div>'}
   prices();count()}
 function favs(){var c=document.getElementById('fi'),l=fav.map(byId).filter(Boolean);
   c.innerHTML=l.length?l.map(function(p){return row(p,'unfav',1)}).join('')+'<p class="nt">Oblíbené kousky si pamatujeme v tomto prohlížeči, i bez přihlášení.</p>':'<div class="em"><p>Zatím tu nic není. Kousek si uložíte srdíčkem.</p><a class="dsc" href="maison-kategorie.html">Prohlédnout novinky</a></div>';prices();count()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-close],[data-cur],[data-lang],[data-add],[data-rm],[data-fav],[data-unfav],[data-watch],#qt a');if(!t)return;
-  if(t.dataset.fav){e.preventDefault();var i=fav.indexOf(t.dataset.fav);if(i<0)fav.push(t.dataset.fav);else fav.splice(i,1);save();count()}
+  if(t.dataset.fav){e.preventDefault();var i=fav.indexOf(t.dataset.fav);if(i<0)fav.push(t.dataset.fav);else fav.splice(i,1);save();fgrid();count()}
   else if(t.dataset.unfav){fav=fav.filter(function(i){return i!==t.dataset.unfav});save();favs()}
   else if(t.dataset.watch){show('watch',t.dataset.watch)}
   else if(t.dataset.open){e.preventDefault();show(t.dataset.open)}

@@ -9,6 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="maison.css">
 <style>
+.stp{display:flex;justify-content:center;gap:0;list-style:none;margin:0 auto;padding:44px 20px 0;font-size:10.5px;color:#A9A39D}
+.stp li{display:flex;align-items:center;gap:10px}
+.stp li+li:before{content:'';width:70px;height:1px;background:var(--line);margin:0 18px}
+.stp li.on+li.on:before{background:var(--ink)}
+.stp i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;letter-spacing:0}
+.stp li.on{color:var(--ink)}
+.stp li.on i{background:var(--dark);border-color:var(--dark);color:#FFFFFF}
+@media (max-width:600px){.stp li+li:before{width:22px;margin:0 8px}}
 .ck{display:grid;grid-template-columns:1.25fr 1fr;gap:80px;max-width:1160px;margin:0 auto;padding:50px 40px 0;align-items:start}
 .ck h1{margin:0 0 34px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:26px;letter-spacing:.1em;text-transform:uppercase}
 .ck h2{margin:44px 0 16px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
@@ -39,14 +47,15 @@
   <div class="top">
     <div class="u sn"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div>
     <a href="navrh-6.html" aria-label="Unlimitage Prague"><span class="logo"></span></a>
-    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="#" class="cart" data-open="fav" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><sup data-fc></sup></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
+    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="maison-oblibene.html" class="cart" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><sup data-fc></sup></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
   </div>
   <nav class="sn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></nav>
 </header>
 <div class="bar sn" id="bar" data-at="220"><div class="u"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div><div class="bn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></div><div class="ic"><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div></div>
 
 <main>
-<form class="ck" onsubmit="event.preventDefault();this.querySelector('[type=submit]').textContent='Objednávka odeslána'">
+<ol class="stp sn"><li class="on"><i>1</i>Košík</li><li class="on"><i>2</i>Objednávka</li><li><i>3</i>Hotovo</li></ol>
+<form class="ck" onsubmit="event.preventDefault();location.href='maison-dekujeme.html'">
   <div>
     <h1>Objednávka</h1>
     <h2 style="margin-top:0"><i>01</i>Kontakt</h2>

@@ -9,45 +9,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="maison.css">
 <style>
-.zh{text-align:center;padding:64px 24px 0}
+.zh{text-align:center;padding:60px 24px 0}
 .zh .k{font-size:11.5px;color:var(--muted)}
 .zh h1{margin:16px 0 16px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,38px);letter-spacing:.12em;text-transform:uppercase;line-height:1.25}
 .zh h1 span{display:inline-block;overflow:hidden;vertical-align:top}
 .zh h1 span b{display:inline-block;font-weight:500;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
 @keyframes rise{to{transform:none}}
-.zh p{margin:0 auto;max-width:620px;font-size:17.5px;line-height:1.55}
-.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 28px;max-width:1240px;margin:56px auto 0;padding:0 40px}
-.zt{display:block;text-align:center}
-.zt .ph{position:relative;aspect-ratio:1/1.12;background:var(--tile);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.zt .ph img{transition:transform 1.1s var(--ease)}
-.zt .ph img.c{position:relative;width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(60,30,15,.2))}
-.zt .ph img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.zt:hover .ph img{transform:scale(1.05)}
-.zt .ph.t{background:var(--dark);color:#F1E6D6;flex-direction:column;gap:14px;transition:background .5s}
-.zt:hover .ph.t{background:var(--deep)}
-.zt .ph.t b{font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(22px,2.2vw,32px);letter-spacing:.22em;text-transform:uppercase;padding-left:.22em}
-.zt .ph.t small{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.zt .go{position:absolute;left:0;right:0;bottom:0;padding:13px;background:rgba(78,59,47,.94);color:#FFFFFF;font-size:10.5px;transform:translateY(101%);transition:transform .5s var(--ease)}
-.zt .ph.t .go{background:#F1E6D6;color:var(--ink)}
-.zt:hover .go{transform:none}
-.zt h3{margin:18px 0 4px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
-.zt span.n{display:block;font-size:16px;color:#333}
-.zn{text-align:center;margin:40px 0 0;font-size:10.5px;color:var(--muted)}
-.zs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1240px;margin:50px auto 0;padding:0 40px}
-.zs div{padding:34px 34px 36px 0}
-.zs div+div{padding-left:34px;border-left:1px solid var(--line)}
-.zs i{font-style:normal;font-size:11px;color:var(--muted)}
-.zs h3{margin:14px 0 10px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
-.zs p{margin:0;font-size:16.5px;line-height:1.55;color:#333}
-.ap{background:var(--dark);color:#FFFFFF;text-align:center;padding:90px 24px;margin-top:110px}
-.ap .k{font-size:11.5px;color:#D8C2A8}
-.ap h2{margin:16px 0 14px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:26px;letter-spacing:.1em;text-transform:uppercase}
-.ap p{margin:0 auto 30px;max-width:520px;font-size:17px;line-height:1.55}
-.ap .b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.ap .dsc.fill{background:#F1E6D6;color:var(--ink);border-color:#F1E6D6}
-.ap .dsc.fill:hover{background:#FFFFFF;border-color:#FFFFFF}
-.ap+.nl{margin-top:0}
-@media (max-width:900px){.zg{grid-template-columns:1fr 1fr;gap:30px 14px;padding:0 16px}.zs{grid-template-columns:1fr;padding:0 20px}.zs div,.zs div+div{padding:26px 0;border-left:0;border-top:1px solid var(--line)}}
+.zh p{margin:0 auto;max-width:640px;font-size:17.5px;line-height:1.55}
+.zb{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin:40px auto 0;padding:0 20px}
+.zb button{background:none;border:0;cursor:pointer;padding:0 0 8px;font-family:'Montserrat',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted);background:linear-gradient(var(--ink),var(--ink)) left bottom/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+.zb button.on,.zb button:hover{color:var(--ink);background-size:100% 1px}
+.zc{background:#F7F2EC;margin-top:30px;padding:64px 0 40px}
+.zw{display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;gap:56px;align-items:center;max-width:1240px;margin:0 auto;padding:0 40px}
+.zi .k{font-size:11px;color:var(--muted)}
+.zi h2{margin:14px 0 14px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(22px,2.2vw,32px);letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
+.zi p{margin:0;font-size:17px;line-height:1.55;color:#333}
+.zi .n{display:flex;align-items:center;gap:18px;margin-top:34px;font-size:11px}
+.zi .n button,.zs>button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:16px;transition:background .35s,color .35s}
+.zi .n button:hover{background:var(--dark);border-color:var(--dark);color:#FFFFFF}
+.zs{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E6D8C8}
+.zs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 5s linear}
+.zs img.on{opacity:1;transform:none}
+.zs .pg{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(255,255,255,.35)}
+.zs .pg i{display:block;height:100%;width:0;background:#FFFFFF}
+.zs .pg i.go{width:100%;transition:width 5s linear}
+.zo h4{margin:0 0 10px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.zo .tg{margin-bottom:24px}
+.zo .tg a{background:transparent;border-color:#CDBFAE}
+.zo .tg a.on{background:var(--dark);border-color:var(--dark);color:#FFFFFF}
+.zo .dsc{display:block;text-align:center;padding:16px;margin-top:6px}
+.zo small{display:block;margin-top:14px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.zt{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:920px;margin:46px auto 0;padding:0 40px}
+.zt button{background:none;border:0;padding:0;cursor:pointer;text-align:center;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);transition:color .3s}
+.zt button div{aspect-ratio:1;overflow:hidden;margin-bottom:10px;outline:1px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.zt button img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.zt button:hover img{transform:scale(1.06)}
+.zt button.on{color:var(--ink)}
+.zt button.on div{outline-color:var(--ink)}
+.zn{text-align:center;margin:36px 0 0;padding:0 20px;font-size:10.5px;color:var(--muted)}
+.zp{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1240px;margin:50px auto 0;padding:0 40px}
+.zp div{padding:34px 34px 36px 0}
+.zp div+div{padding-left:34px;border-left:1px solid var(--line)}
+.zp i{font-style:normal;font-size:11px;color:var(--muted)}
+.zp h3{margin:14px 0 10px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.zp p{margin:0;font-size:16.5px;line-height:1.55;color:#333}
+@media (max-width:1000px){.zw{grid-template-columns:1fr;gap:30px;padding:0 20px;max-width:520px}.zs{order:-1}.zb{gap:20px}.zt{padding:0 20px;gap:8px}.zt button{font-size:0}.zp{grid-template-columns:1fr;padding:0 20px}.zp div,.zp div+div{padding:26px 0;border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -56,49 +62,88 @@
   <div class="top">
     <div class="u sn"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div>
     <a href="navrh-6.html" aria-label="Unlimitage Prague"><span class="logo"></span></a>
-    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="#" class="opt" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
+    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="#" class="cart" data-open="fav" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><sup data-fc></sup></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
   </div>
-  <nav class="sn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></nav>
+  <nav class="sn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></nav>
 </header>
-<div class="bar sn" id="bar" data-at="220"><div class="u"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div><div class="bn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></div><div class="ic"><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div></div>
+<div class="bar sn" id="bar" data-at="220"><div class="u"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div><div class="bn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></div><div class="ic"><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div></div>
 
 <main>
 <section class="zh">
   <span class="k sn">Na zakázku</span>
   <h1><span><b style="animation-delay:0.10s">Seženeme,</b></span> <span><b style="animation-delay:0.22s">co</b></span> <span><b style="animation-delay:0.34s">hledáte</b></span></h1>
-  <p>Ukázka kousků, které pro klienty sháníme nejčastěji. Hledáte jiný model? Napište nám, co má být, v jaké barvě a s jakou představou o ceně.</p>
+  <p>Vyberte si značku, model, velikost i barvu. Kousek přesně podle vašeho přání pro vás najdeme a ověříme.</p>
 </section>
-<div class="zg">
-<a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph"><img class="c" src="img/c-7567.webp" alt="Hermès Birkin"><span class="go sn">Poptat přes Instagram</span></div><h3>Hermès Birkin</h3><span class="n">25, 30 i 35, kůže a barva podle přání</span></a><a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph"><img class="f" src="img/e-kelly.webp" alt="Hermès Kelly" style="object-position:center 45%"><span class="go sn">Poptat přes Instagram</span></div><h3>Hermès Kelly</h3><span class="n">Sellier i Retourne, všechny velikosti</span></a><a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph t"><b>Rolex</b><small>Fotografie doplníme</small><span class="go sn">Poptat přes Instagram</span></div><h3>Rolex</h3><span class="n">Daytona, Datejust, Submariner</span></a><a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph"><img class="c" src="img/c-3824.webp" alt="Chanel Classic Flap"><span class="go sn">Poptat přes Instagram</span></div><h3>Chanel Classic Flap</h3><span class="n">Small, Medium, Jumbo</span></a><a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph"><img class="f" src="img/e-keepall.webp" alt="Louis Vuitton Keepall" style="object-position:center 55%"><span class="go sn">Poptat přes Instagram</span></div><h3>Louis Vuitton</h3><span class="n">Keepall, Speedy, limitované edice</span></a><a class="zt rv" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener"><div class="ph t"><b>Cartier</b><small>Fotografie doplníme</small><span class="go sn">Poptat přes Instagram</span></div><h3>Cartier</h3><span class="n">Love, Juste un Clou, Tank</span></a>
-</div>
-<p class="zn sn">Ilustrativní výběr. Aktuální dostupnost a cenu vám sdělíme na poptávku.</p>
+<div class="zb" id="zb"></div>
+<section class="zc">
+  <div class="zw">
+    <div class="zi"><span class="k sn" id="zk"></span><h2 id="zn"></h2><p id="zd"></p><div class="n sn"><button type="button" id="zl" aria-label="Předchozí">←</button><span id="zx"></span><button type="button" id="zr" aria-label="Další">→</button></div></div>
+    <div class="zs" id="zs"><div class="pg"><i id="zg"></i></div></div>
+    <div class="zo" id="zo"></div>
+  </div>
+  <div class="zt" id="zt"></div>
+  <p class="zn sn">Ukázky slouží k inspiraci, nejde o aktuální nabídku. Dostupnost a cenu vám sdělíme na poptávku.</p>
+</section>
 
 <section class="ct" style="padding-top:110px"><h2 class="rv">Jak to probíhá</h2></section>
-<div class="zs">
-  <div class="rv"><i class="sn">01</i><h3>Napíšete, co hledáte</h3><p>Model, velikost, barvu a rozpočet. Stačí zpráva na Instagramu.</p></div>
+<div class="zp">
+  <div class="rv"><i class="sn">01</i><h3>Napíšete, co hledáte</h3><p>Model, velikost, barvu a rozpočet. Stačí zpráva na WhatsAppu.</p></div>
   <div class="rv"><i class="sn">02</i><h3>Najdeme a ověříme</h3><p>Kousek dohledáme u našich dodavatelů a před nabídkou prověříme jeho pravost i stav.</p></div>
-  <div class="rv"><i class="sn">03</i><h3>Vyzkoušíte v butiku</h3><p>Kousek si prohlédnete Na Příkopě, nebo vám ho pojištěně pošleme.</p></div>
+  <div class="rv"><i class="sn">03</i><h3>Převezmete, jak vám to vyhovuje</h3><p>Kousek si převezmete v butiku Na Příkopě, nebo vám ho pojištěně pošleme na adresu.</p></div>
 </div>
-
-<section class="ap"><span class="k sn rv">Poptávka</span><h2 class="rv">Hledáte konkrétní kousek?</h2><p class="rv">Pošlete nám fotku nebo název modelu. Na Instagramu je vždy někdo online.</p><div class="b rv"><a class="dsc fill" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a class="dsc lt" href="https://wa.me/420773155173" target="_blank" rel="noopener">WhatsApp</a></div></section>
 </main>
 <section class="nl">
   <span class="k sn rv">Přednostní novinky</span>
   <h2 class="rv">Buďte u nových kousků první</h2>
-  <p class="rv">Nové kousky posíláme nejdřív do našich skupin. Přidejte se tam, kde vám to vyhovuje.</p>
-  <div class="b rv"><a class="dsc fill" href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener">WhatsApp skupina</a><a class="dsc" href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a class="dsc" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a></div>
-  <p class="or sn">Nebo e-mailem</p>
+  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinách a na Instagramu. Na web se dostanou až potom.</p>
+  <div class="ch">
+    <a class="rv" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><b>Instagram</b><span>@unlimitageprague</span><em>Sledovat →</em></a>
+    <a class="rv" href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19L4 20z"/><path d="M9.300 8.800c0 3 2.600 5.600 5.600 5.600l1-1.500-2-.9-.8.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.8-.9-2-1.600.9z"/></svg><b>WhatsApp</b><span>Skupina s novinkami</span><em>Přidat se →</em></a>
+    <a class="rv" href="https://t.me/unlimitage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.500 4.500L3.500 11l5.200 1.900 1.900 5.600 3-3.700 4.300 3.200 2.600-13.500z"/><path d="M8.700 12.900l8.300-5.400-6.400 6.700"/></svg><b>Telegram</b><span>Kanál s novinkami</span><em>Přidat se →</em></a>
+  </div>
+  <p class="or sn">Nebo vám novinky pošleme e-mailem</p>
   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='DĚKUJEME'"><label for="nl" style="position:absolute;width:1px;height:1px;overflow:hidden">E-mail</label><input id="nl" type="email" placeholder="Váš e-mail *" required><button type="submit">ODEBÍRAT</button></form>
 </section>
 <footer>
   <div class="ft"><div class="c">
     <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">Volejte: +420 773 155 173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
-    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">Magazín</a></div>
+    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a></div>
     <div><h4>Právní informace</h4><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Reklamace</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>
   <div class="end"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><span><b>© 2026 Unlimitage Prague</b></span></div>
 </footer>
 <script src="maison.js"></script>
+<script>
+(function(){
+var B=[
+['Hermès',{Velikost:['25','30','35','40'],Kůže:['Togo','Epsom','Clemence','Swift'],Barva:['Na přání']},[['7996','Birkin 30','Nejžádanější velikost Birkinu. Kůži, barvu i kování seženeme podle vašeho zadání.'],['7447','Kelly 28','Sellier i Retourne, se zlatým nebo palladiovým kováním.'],['7483','Kelly 35','Větší Kelly na každý den, v klasických i sezonních barvách.'],['7680','Kelly Jump','Batoh z novějších kolekcí, v barvě podle vašeho přání.'],['7366','Kelly To Go','Peněženka na řetízku, kterou unosíte i jako malou kabelku.']]],
+['Rolex',{Velikost:['31 mm','36 mm','41 mm'],Materiál:['Ocel','Ocel a zlato','Zlato'],Číselník:['Na přání']},[['6815','Datejust 41','Klasika s rýhovanou lunetou a náramkem Jubilee nebo Oyster.'],['1055','Oyster Perpetual','Barevné číselníky v několika velikostech pouzdra.'],['0116','GMT-Master II','Druhé časové pásmo a luneta v barvách podle vašeho výběru.'],['6614','Land-Dweller','Nová modelová řada s integrovaným náramkem.'],['4306','Datejust 36','Menší průměr, velký výběr číselníků včetně Mint Green.']]],
+['Cartier',{Zlato:['Žluté','Růžové','Bílé'],Provedení:['Bez diamantů','S diamanty'],Velikost:['Na přání']},[['0196','Love Bracelet','Náramek se šroubky, klasický i úzký, ve všech velikostech.'],['2999','Juste un Clou','Náramek, prsten i náušnice ve tvaru hřebu.'],['6035','Trinity','Tři barvy zlata v jednom prstenu.'],['5623','Panthère de Cartier','Hodinky v oceli, zlatě i v kombinaci obou.'],['7219','Love Ring','Prsten k náramku Love, úzký i široký.']]],
+['Chanel',{Velikost:['Small','Medium','Jumbo'],Kůže:['Caviar','Lambskin'],Kování:['Zlaté','Stříbrné']},[['3824','Classic Flap','Nejhledanější Chanel. Sháníme všechny velikosti i ročníky.'],['4457','Boy','Hranatější linie a masivní zapínání.'],['3511','Kelly Flap','Vintage model s horním uchem.'],['3880','Grand Shopping Tote','Prostorná taška na každý den.'],['3843','Wallet on Chain','Malá crossbody na řetízku.']]],
+['Louis Vuitton',{Velikost:['Na přání'],Canvas:['Monogram','Damier','Eclipse'],Edice:['Klasická','Limitovaná']},[['5457','Keepall','Cestovní taška ve velikostech 45, 50 a 55.'],['4661','Nano Speedy','Nejmenší Speedy s popruhem přes rameno.'],['6875','Boîte Chapeau','Kulatá crossbody z limitovaných kolekcí.'],['6490','Alma','Včetně sběratelské edice Multicolore.'],['6767','Pochette Voyage','Pánské pouzdro na dokumenty a tablet.']]]];
+var bi=0,mi=0,tm,zs=document.getElementById('zs'),zg=document.getElementById('zg'),$=function(i){return document.getElementById(i)};
+$('zb').innerHTML=B.map(function(b,i){return '<button type="button" data-b="'+i+'">'+b[0]+'</button>'}).join('');
+function brand(i){bi=i;mi=0;var b=B[i];
+  $('zb').querySelectorAll('button').forEach(function(x,k){x.classList.toggle('on',k===i)});
+  zs.querySelectorAll('img').forEach(function(x){x.remove()});
+  b[2].forEach(function(m){var im=new Image();im.src='img/s-'+m[0]+'.webp';im.alt=b[0]+' '+m[1];zs.insertBefore(im,zs.firstChild)});
+  $('zt').innerHTML=b[2].map(function(m,k){return '<button type="button" data-m="'+k+'"><div><img src="img/s-'+m[0]+'.webp" alt=""></div>'+m[1]+'</button>'}).join('');
+  $('zo').innerHTML=Object.keys(b[1]).map(function(k){return '<h4>'+k+'</h4><div class="tg">'+b[1][k].map(function(v,n){return '<a data-o="'+k+'"'+(b[1][k].length===1?' class="on"':'')+'>'+v+'</a>'}).join('')+'</div>'}).join('')+'<a class="dsc fill" id="zw" target="_blank" rel="noopener">Poptat na WhatsAppu</a><small>Odpovíme vám s dostupností a cenou. Nezávazně.</small>';
+  model(0)}
+function model(k){var b=B[bi],n=b[2].length;mi=(k+n)%n;var m=b[2][mi];
+  zs.querySelectorAll('img').forEach(function(x){x.classList.toggle('on',x.src.indexOf('s-'+m[0]+'.')>-1)});
+  $('zt').querySelectorAll('button').forEach(function(x,i){x.classList.toggle('on',i===mi)});
+  $('zk').textContent=b[0];$('zn').textContent=m[1];$('zd').textContent=m[2];$('zx').textContent='0'+(mi+1)+' / 0'+n;link();
+  clearTimeout(tm);zg.classList.remove('go');void zg.offsetWidth;zg.classList.add('go');tm=setTimeout(function(){model(mi+1)},5000)}
+function link(){var b=B[bi],t='Dobrý den, mám zájem o '+b[0]+' '+b[2][mi][1];$('zo').querySelectorAll('a.on[data-o]').forEach(function(a){t+=', '+a.dataset.o.toLowerCase()+': '+a.textContent});
+  $('zw').href='https://wa.me/420773155173?text='+encodeURIComponent(t+'.')}
+$('zb').addEventListener('click',function(e){var x=e.target.closest('button');if(x)brand(+x.dataset.b)});
+$('zt').addEventListener('click',function(e){var x=e.target.closest('button');if(x)model(+x.dataset.m)});
+$('zo').addEventListener('click',function(e){var a=e.target.closest('a[data-o]');if(!a)return;a.parentNode.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a&&!a.classList.contains('on'))});link()});
+$('zl').onclick=function(){model(mi-1)};$('zr').onclick=function(){model(mi+1)};
+brand(0);
+})();
+</script>
 </body>
 </html>

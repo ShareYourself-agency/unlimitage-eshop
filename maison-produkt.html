@@ -31,6 +31,11 @@
 .cta .dsc{text-align:center;padding:17px}
 .wa{text-align:center;font-size:16px;margin:0 0 26px;line-height:1.6}
 .wa .ul{font-size:16px}
+.act{display:flex;gap:26px;margin:-6px 0 22px;font-size:10.5px}
+.act button{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:0 0 4px;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.act button:hover{background-size:100% 1px}
+.act svg{width:16px;height:16px}
+.act .hl.on svg{fill:var(--ox);stroke:var(--ox)}
 .pr small{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
 .inc{display:flex;flex-wrap:wrap;gap:6px 16px}
 .inc span:before{content:'✓';margin-right:6px;font-size:13px}
@@ -57,11 +62,11 @@
   <div class="top">
     <div class="u sn"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div>
     <a href="navrh-6.html" aria-label="Unlimitage Prague"><span class="logo"></span></a>
-    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="#" class="opt" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
+    <div class="ic"><div class="sw sn"><a class="on" data-lang="cs">CZ</a><a data-lang="en">EN</a><a data-lang="pl">PL</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div><a href="#" class="opt" aria-label="Účet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a href="#" class="cart" data-open="fav" aria-label="Oblíbené"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><sup data-fc></sup></a><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div>
   </div>
-  <nav class="sn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></nav>
+  <nav class="sn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></nav>
 </header>
-<div class="bar sn" id="bar" data-at="220"><div class="u"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div><div class="bn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></div><div class="ic"><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div></div>
+<div class="bar sn" id="bar" data-at="220"><div class="u"><button type="button" class="tb" data-open="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><button type="button" class="tb s" data-open="search" aria-label="Hledat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Hledat značku nebo model</span></button></div><div class="bn"><a href="maison-kategorie.html">Novinky</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="#" data-open="menu">Značky</a><a href="maison-kategorie.html">Hodinky</a><a href="maison-kategorie.html">Šperky</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat</a><a href="maison-butik.html">Butik</a></div><div class="ic"><a href="#" class="cart" data-open="cart" aria-label="Košík"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><sup data-cc></sup></a></div></div>
 
 <main>
 <div class="crumb sn">Úvod / Kabelky / Christian Dior</div>
@@ -75,13 +80,14 @@
     <span class="br sn">Christian Dior</span>
     <h1>Lady Dior Python Multicolor</h1>
     <div class="pr"><span data-czk="95000">95 000 Kč</span><small data-alt="95000"></small></div>
-    <dl class="meta"><dt>Stav</dt><dd>Jako nový</dd><dt>Pravost</dt><dd>100% originál, doživotní záruka</dd><dt>Součástí</dt><dd class="inc"><span>Prachový sáček</span><span>Certifikát pravosti</span><span>Popruh</span><span class="no">Krabice</span><span class="no">Účtenka</span></dd><dt>Dostupnost</dt><dd>Skladem v butiku Na Příkopě</dd></dl>
+    <div class="act sn"><button type="button" class="hl" data-fav="4096"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.100a5.500 5.500 0 0 0 0-7.800z"/></svg><span>Do oblíbených</span></button><button type="button" data-watch="4096"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15L6 16z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Hlídat slevu</span></button></div>
+    <dl class="meta"><dt>Stav</dt><dd>Jako nový</dd><dt>Pravost</dt><dd>100% originál se zárukou originality</dd><dt>Součástí</dt><dd class="inc"><span>Prachový sáček</span><span>Certifikát pravosti</span><span>Popruh</span><span class="no">Krabice</span><span class="no">Účtenka</span></dd><dt>Dostupnost</dt><dd>Skladem v butiku Na Příkopě</dd></dl>
     <div class="cta"><a class="dsc fill" href="#" data-add="4096">Přidat do košíku</a><a class="dsc" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Zeptat se na Instagramu</a></div>
     <p class="wa">Odpovídáme i na <a class="ul" href="https://wa.me/420773155173" target="_blank" rel="noopener">WhatsAppu</a> a rádi vám kousek připravíme <a class="ul" href="maison-butik.html">k vyzkoušení v butiku</a>.</p>
     <div class="acc on"><button type="button">Popis<i>+</i></button><div class="bd"><p>Lady Dior v pythoní kůži s vícebarevnou kresbou a zlatým kováním. Včetně originálního prachového sáčku.</p></div></div>
     <div class="acc"><button type="button">Stav a detaily<i>+</i></button><div class="bd"><p>Stav jako nový, bez viditelných známek nošení. Rohy, ucha i kování bez poškození. Přesné fotky detailů vám rádi pošleme.</p></div></div>
     <div class="acc"><button type="button">Garance zpětného odkupu<i>+</i></button><div class="bd"><p>Tento kousek od vás odkoupíme zpět do 12 měsíců za předem domluvenou cenu. Podmínky dostanete písemně k objednávce.</p></div></div>
-    <div class="acc"><button type="button">Doprava a platba<i>+</i></button><div class="bd"><p>Pojištěná doprava zdarma, odesíláme do 24 hodin. Platba kartou, Apple Pay nebo převodem. Osobní převzetí v butiku.</p></div></div>
+    <div class="acc"><button type="button">Doprava a platba<i>+</i></button><div class="bd"><p>Pojištěná doprava zdarma, odesíláme do 24 hodin, nebo si kousek převezmete v butiku. Platit můžete okamžitým převodem, bankovním převodem nebo kartou online.</p></div></div>
   </div>
 </section>
 <section class="ct"><h2 class="rv">Mohlo by se vám líbit</h2></section>
@@ -90,15 +96,19 @@
 <section class="nl">
   <span class="k sn rv">Přednostní novinky</span>
   <h2 class="rv">Buďte u nových kousků první</h2>
-  <p class="rv">Nové kousky posíláme nejdřív do našich skupin. Přidejte se tam, kde vám to vyhovuje.</p>
-  <div class="b rv"><a class="dsc fill" href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener">WhatsApp skupina</a><a class="dsc" href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a class="dsc" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a></div>
-  <p class="or sn">Nebo e-mailem</p>
+  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinách a na Instagramu. Na web se dostanou až potom.</p>
+  <div class="ch">
+    <a class="rv" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><b>Instagram</b><span>@unlimitageprague</span><em>Sledovat →</em></a>
+    <a class="rv" href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19L4 20z"/><path d="M9.300 8.800c0 3 2.600 5.600 5.600 5.600l1-1.500-2-.9-.8.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.8-.9-2-1.600.9z"/></svg><b>WhatsApp</b><span>Skupina s novinkami</span><em>Přidat se →</em></a>
+    <a class="rv" href="https://t.me/unlimitage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.500 4.500L3.500 11l5.200 1.900 1.900 5.600 3-3.700 4.300 3.200 2.600-13.500z"/><path d="M8.700 12.900l8.300-5.400-6.400 6.700"/></svg><b>Telegram</b><span>Kanál s novinkami</span><em>Přidat se →</em></a>
+  </div>
+  <p class="or sn">Nebo vám novinky pošleme e-mailem</p>
   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='DĚKUJEME'"><label for="nl" style="position:absolute;width:1px;height:1px;overflow:hidden">E-mail</label><input id="nl" type="email" placeholder="Váš e-mail *" required><button type="submit">ODEBÍRAT</button></form>
 </section>
 <footer>
   <div class="ft"><div class="c">
     <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">Volejte: +420 773 155 173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
-    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">Magazín</a></div>
+    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a></div>
     <div><h4>Právní informace</h4><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Reklamace</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>

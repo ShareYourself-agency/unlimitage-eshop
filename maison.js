@@ -1,47 +1,62 @@
 (function(){
-var P=[['7567','Hermès','Birkin 35 Blue Electric',329000],['3824','Chanel','Classic Medium Double Flap',160000],['4096','Christian Dior','Lady Dior Python',95000],['5330','Christian Dior','Mini Lady Dior Embroidery',85000],['4172','Chanel','Chevron Quilted Flap Red',72000],['4484','Celine','Classic Box Lizard',57500],['3843','Chanel','Wallet on Chain',39900],['6755','Fendi','Mini Peekaboo',37000],['4031','Gucci','GG Marmont Chevron',32500],['4061','Gucci','GG Marmont',28500],['6490','Louis Vuitton','Alma GM Multicolore',24500],['6767','Louis Vuitton','Pochette Voyage MM',19000],['6990','Louis Vuitton','Mini Pochette',12500]];
-var RATE=24.3,cur='CZK',cart=[];
-try{cur=localStorage.getItem('cur')||'CZK';cart=JSON.parse(sessionStorage.getItem('cart')||'[]')}catch(e){}
+/* id, značka, model, cena, novinka, d = dámské / p = pánské / u = unisex */
+var P=[['3824','Chanel','Classic Medium Double Flap',160000,1,'d'],['4096','Christian Dior','Lady Dior Python',95000,1,'d'],['4484','Celine','Classic Box Lizard',57500,1,'d'],['6767','Louis Vuitton','Pochette Voyage MM',19000,1,'p'],['7567','Hermès','Birkin 35 Blue Electric',329000,0,'u'],['5330','Christian Dior','Mini Lady Dior Embroidery',85000,0,'d'],['4172','Chanel','Chevron Quilted Flap Red',72000,0,'d'],['3843','Chanel','Wallet on Chain',39900,0,'d'],['6755','Fendi','Mini Peekaboo',37000,0,'d'],['4031','Gucci','GG Marmont Chevron',32500,0,'d'],['4061','Gucci','GG Marmont',28500,0,'d'],['6490','Louis Vuitton','Alma GM Multicolore',24500,0,'d'],['6990','Louis Vuitton','Mini Pochette',12500,0,'u']];
+var RATE=24.32,cur='CZK',cart=[],fav=[];
+try{cur=localStorage.getItem('cur')||'CZK';fav=JSON.parse(localStorage.getItem('fav')||'[]');cart=JSON.parse(sessionStorage.getItem('cart')||'[]')}catch(e){}
+var HEART='<svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 function byId(i){return P.filter(function(p){return p[0]===i})[0]}
 function sp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
 function money(n,c){return (c||cur)==='EUR'?sp(Math.round(n/RATE/10)*10)+' €':sp(n)+' Kč'}
 function prices(){document.querySelectorAll('[data-czk]').forEach(function(e){e.textContent=money(+e.dataset.czk)});
   document.querySelectorAll('[data-alt]').forEach(function(e){e.textContent='≈ '+money(+e.dataset.alt,cur==='EUR'?'CZK':'EUR')});
   document.querySelectorAll('[data-cur]').forEach(function(a){a.classList.toggle('on',a.dataset.cur===cur)})}
-function card(p){return '<a class="pc rv" href="maison-produkt.html"><div class="ph"><img src="img/c-'+p[0]+'.webp" alt="'+p[1]+' '+p[2]+'"><span class="go sn">Zobrazit detail</span></div><h3>'+p[1]+'</h3><span class="n">'+p[2]+'</span><em data-czk="'+p[3]+'"></em></a>'}
+function card(p){return '<a class="pc rv" href="maison-produkt.html" data-g="'+p[5]+'" data-price="'+p[3]+'" data-ix="'+P.indexOf(p)+'"><div class="ph">'+(p[4]?'<span class="tag sn">Novinka</span>':'')+'<button type="button" class="hrt" data-fav="'+p[0]+'" aria-label="Přidat do oblíbených">'+HEART+'</button><img src="img/c-'+p[0]+'.webp" alt="'+p[1]+' '+p[2]+'"><span class="go sn">Zobrazit detail</span></div><h3>'+p[1]+'</h3><span class="n">'+p[2]+'</span><em data-czk="'+p[3]+'"></em></a>'}
 document.querySelectorAll('[data-products]').forEach(function(el){
   var n=+el.dataset.products,skip=el.dataset.skip||'',ids=el.dataset.ids?el.dataset.ids.split(','):null,list=ids?ids.map(byId):P.filter(function(p){return p[0]!==skip}).slice(0,n);
   el.innerHTML=list.map(card).join('');
 });
 
-/* menu, hledání, košík */
+/* menu, hledání, košík, oblíbené, hlídání ceny */
 var X='<button type="button" class="x" data-close aria-label="Zavřít">×</button>';
 var ui=document.createElement('div');
 ui.innerHTML='<div class="ov" data-close></div>'+
 '<aside class="dw l" id="p-menu" aria-label="Menu"><div class="h sn"><span>Menu</span>'+X+'</div><div class="mn">'+
 '<button type="button" class="ms" data-open="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>Hledat značku nebo model</button>'+
-'<h5>Nakupovat</h5><a href="maison-kategorie.html">Nově naskladněno</a><a href="maison-kategorie.html">Dámská sekce</a><a href="maison-kategorie.html">Pánská sekce</a><a href="maison-kategorie.html">Hodinky a šperky</a><a href="maison-zakazka.html">Na zakázku</a>'+
+'<h5>Nakupovat</h5><a href="maison-kategorie.html">Nově naskladněno</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="maison-kategorie.html">Hodinky a šperky</a><a href="maison-zakazka.html">Na zakázku</a>'+
 '<h5>Značky</h5><div class="tg"><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Rolex</a><a href="maison-kategorie.html">Cartier</a><a href="maison-kategorie.html">Prada</a><a href="maison-kategorie.html">Saint Laurent</a><a href="maison-kategorie.html">Všechny značky</a></div>'+
-'<h5>Unlimitage</h5><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">O nás</a><a href="#">Magazín</a><a href="maison-butik.html">Butik a kontakt</a>'+
+'<h5>Unlimitage</h5><a href="#" data-open="fav">Oblíbené</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a><a href="#">O nás</a><a href="maison-butik.html">Butik a kontakt</a>'+
 '<h5>Jazyk a měna</h5><div class="sw sn"><a class="on" data-lang="cs">Česky</a><a data-lang="en">English</a><a data-lang="pl">Polski</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div>'+
 '</div></aside>'+
 '<div class="sp" id="p-search"><div class="in"><div class="h sn"><span>Hledání</span>'+X+'</div><input id="q" type="search" placeholder="Hledat značku nebo model" autocomplete="off" aria-label="Hledat"><div class="tg" id="qt"><a>Birkin</a><a>Kelly</a><a>Classic Flap</a><a>Lady Dior</a><a>Louis Vuitton</a><a>Gucci</a></div><div class="rs" id="qr"></div></div></div>'+
-'<aside class="dw r" id="p-cart" aria-label="Košík"><div class="h sn"><span>Košík</span>'+X+'</div><div class="ci" id="ci"></div></aside>';
+'<aside class="dw r" id="p-cart" aria-label="Košík"><div class="h sn"><span>Košík</span>'+X+'</div><div class="ci" id="ci"></div></aside>'+
+'<aside class="dw r" id="p-fav" aria-label="Oblíbené"><div class="h sn"><span>Oblíbené</span>'+X+'</div><div class="ci" id="fi"></div></aside>'+
+'<div class="md" id="p-watch" role="dialog" aria-label="Hlídat slevu"><div class="h sn"><span>Hlídat slevu</span>'+X+'</div><form id="wf"><div id="wp"></div><p>Dáme vám vědět e-mailem, jakmile cena tohoto kousku klesne.</p><label class="rd"><input type="radio" name="w" checked><span>Při jakékoli slevě</span></label><label class="rd"><input type="radio" name="w"><span>Až cena klesne pod</span><input type="text" inputmode="numeric" id="wl" aria-label="Cílová cena"><span>Kč</span></label><label class="f sn" for="we">Váš e-mail</label><input id="we" type="email" required placeholder="jmeno@email.cz"><button class="dsc fill" type="submit">Zapnout hlídání</button><small>Hlídání můžete kdykoli zrušit odkazem v e-mailu.</small></form><div class="ok"><b class="sn">Hlídání je zapnuté</b><p>Jakmile cena klesne, napíšeme vám.</p><button type="button" class="dsc" data-close>Zavřít</button></div></div>';
 document.body.appendChild(ui);
 var ov=ui.querySelector('.ov');
 function shut(){ui.querySelectorAll('.on').forEach(function(e){if(e.id||e===ov)e.classList.remove('on')});document.documentElement.style.overflow=''}
-function show(n){shut();var p=document.getElementById('p-'+n);if(!p)return;p.classList.add('on');ov.classList.add('on');document.documentElement.style.overflow='hidden';if(n==='search'){find('');setTimeout(function(){document.getElementById('q').focus()},350)}if(n==='cart')draw()}
+function show(n,arg){shut();var p=document.getElementById('p-'+n);if(!p)return;p.classList.add('on');ov.classList.add('on');document.documentElement.style.overflow='hidden';
+  if(n==='search'){find('');setTimeout(function(){document.getElementById('q').focus()},350)}
+  if(n==='cart')draw();if(n==='fav')favs();
+  if(n==='watch'){var pr=byId(arg);p.classList.remove('done');document.getElementById('wp').innerHTML=row(pr);document.getElementById('wl').value=sp(Math.round(pr[3]*.9/1000)*1000);prices()}}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
-function row(p,rm){return '<div class="it"><a href="maison-produkt.html" class="im"><img src="img/c-'+p[0]+'.webp" alt=""></a><div><b class="sn">'+p[1]+'</b><span>'+p[2]+'</span><em data-czk="'+p[3]+'"></em></div>'+(rm?'<button type="button" data-rm="'+p[0]+'" aria-label="Odebrat">×</button>':'')+'</div>'}
+function row(p,rm,add){return '<div class="it"><a href="maison-produkt.html" class="im"><img src="img/c-'+p[0]+'.webp" alt=""></a><div><b class="sn">'+p[1]+'</b><span>'+p[2]+'</span><em data-czk="'+p[3]+'"></em>'+(add?'<a href="#" class="ul" data-add="'+p[0]+'">Přidat do košíku</a>':'')+'</div>'+(rm?'<button type="button" data-'+rm+'="'+p[0]+'" aria-label="Odebrat">×</button>':'')+'</div>'}
 function find(q){var r=document.getElementById('qr'),n=norm(q),l=n?P.filter(function(p){return norm(p[1]+' '+p[2]).indexOf(n)>-1}):P.slice(0,4);
   r.innerHTML='<p class="sn">'+(n?(l.length?'Nalezeno: '+l.length:'Nic jsme nenašli. Napište nám, kousek vám seženeme.'):'Nově naskladněno')+'</p>'+l.slice(0,6).map(function(p){return row(p)}).join('');prices()}
-function save(){try{sessionStorage.setItem('cart',JSON.stringify(cart))}catch(e){}}
-function count(){document.querySelectorAll('[data-cc]').forEach(function(e){e.textContent=cart.length||''})}
-function draw(){var c=document.getElementById('ci'),l=cart.map(byId).filter(Boolean),t=l.reduce(function(s,p){return s+p[3]},0);
-  c.innerHTML=l.length?l.map(function(p){return row(p,1)}).join('')+'<div class="sum"><div><span class="sn">Doprava</span><span>Pojištěná, zdarma</span></div><div class="t"><span class="sn">Celkem</span><span data-czk="'+t+'"></span></div><a class="dsc fill" href="#">Pokračovat k objednávce</a><button type="button" class="dsc" data-close>Pokračovat v nákupu</button><p>Každý kousek je jen jeden. V košíku ho pro vás držíme 30 minut.</p></div>':'<div class="em"><p>Košík je zatím prázdný.</p><a class="dsc" href="maison-kategorie.html">Nově naskladněno</a></div>';
+function save(){try{sessionStorage.setItem('cart',JSON.stringify(cart));localStorage.setItem('fav',JSON.stringify(fav))}catch(e){}}
+function count(){document.querySelectorAll('[data-cc]').forEach(function(e){e.textContent=cart.length||''});document.querySelectorAll('[data-fc]').forEach(function(e){e.textContent=fav.length||''});
+  document.querySelectorAll('[data-fav]').forEach(function(b){var on=fav.indexOf(b.dataset.fav)>-1;b.classList.toggle('on',on);var s=b.querySelector('span');if(s)s.textContent=on?'V oblíbených':'Do oblíbených'})}
+function total(l,btn){var t=l.reduce(function(s,p){return s+p[3]},0);return '<div class="sum"><div><span class="sn">Doprava</span><span>Pojištěná, zdarma</span></div><div class="t"><span class="sn">Celkem</span><span data-czk="'+t+'"></span></div>'+btn+'<p>Platba okamžitým převodem, bankovním převodem nebo kartou online.</p></div>'}
+function draw(){var c=document.getElementById('ci'),l=cart.map(byId).filter(Boolean);
+  c.innerHTML=l.length?l.map(function(p){return row(p,'rm')}).join('')+total(l,'<a class="dsc fill" href="maison-pokladna.html">Pokračovat k objednávce</a><button type="button" class="dsc" data-close>Pokračovat v nákupu</button>'):'<div class="em"><p>Košík je zatím prázdný.</p><a class="dsc" href="maison-kategorie.html">Nově naskladněno</a></div>';
+  var s=document.querySelector('[data-summary]');if(s){var sl=l.length?l:[P[1]];s.innerHTML=sl.map(function(p){return row(p)}).join('')+total(sl,'<button class="dsc fill" type="submit">Odeslat objednávku</button>')}
   prices();count()}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-close],[data-cur],[data-lang],[data-add],[data-rm],#qt a');if(!t)return;
-  if(t.dataset.open){e.preventDefault();show(t.dataset.open)}
+function favs(){var c=document.getElementById('fi'),l=fav.map(byId).filter(Boolean);
+  c.innerHTML=l.length?l.map(function(p){return row(p,'unfav',1)}).join('')+'<p class="nt">Oblíbené kousky si pamatujeme v tomto prohlížeči, i bez přihlášení.</p>':'<div class="em"><p>Zatím tu nic není. Kousek si uložíte srdíčkem.</p><a class="dsc" href="maison-kategorie.html">Prohlédnout novinky</a></div>';prices();count()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-close],[data-cur],[data-lang],[data-add],[data-rm],[data-fav],[data-unfav],[data-watch],#qt a');if(!t)return;
+  if(t.dataset.fav){e.preventDefault();var i=fav.indexOf(t.dataset.fav);if(i<0)fav.push(t.dataset.fav);else fav.splice(i,1);save();count()}
+  else if(t.dataset.unfav){fav=fav.filter(function(i){return i!==t.dataset.unfav});save();favs()}
+  else if(t.dataset.watch){show('watch',t.dataset.watch)}
+  else if(t.dataset.open){e.preventDefault();show(t.dataset.open)}
   else if(t.hasAttribute('data-close')){shut()}
   else if(t.dataset.cur){cur=t.dataset.cur;try{localStorage.setItem('cur',cur)}catch(x){}prices()}
   else if(t.dataset.lang){document.querySelectorAll('[data-lang]').forEach(function(a){a.classList.toggle('on',a.dataset.lang===t.dataset.lang)})}
@@ -49,8 +64,9 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-open
   else if(t.dataset.rm){cart=cart.filter(function(i){return i!==t.dataset.rm});save();draw()}
   else{var q=document.getElementById('q');q.value=t.textContent;find(q.value)}});
 document.getElementById('q').addEventListener('input',function(){find(this.value)});
+document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('p-watch').classList.add('done')});
 addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
-prices();count();
+draw();
 
 var bar=document.getElementById('bar');
 if(bar){var th=+bar.dataset.at||140;var sc=function(){bar.classList.toggle('on',scrollY>th)};addEventListener('scroll',sc,{passive:true});sc()}

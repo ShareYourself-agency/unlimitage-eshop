@@ -72,14 +72,16 @@
 .ex p{margin:0;font-size:17px;line-height:1.5}
 .ex em{margin-top:auto;padding-top:24px;font-style:normal;font-size:20px;opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .7s var(--ease)}
 .ex a:hover em{opacity:1;transform:none}
-.ap{position:relative;background:#4E3B2F;color:#F1E6D6;text-align:center;margin-top:120px;padding:110px 24px;overflow:hidden}
-.ap .k{font-size:11.5px;color:#D8C2A8}
-.ap h2{margin:18px 0 16px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,38px);letter-spacing:.12em;text-transform:uppercase;line-height:1.25}
-.ap p{margin:0 auto 34px;max-width:520px;font-size:18px;line-height:1.55;color:#EADCCB}
-.ap .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.ap .dsc.fill{background:#F1E6D6;color:#221A15;border-color:#F1E6D6}
-.ap .dsc.fill:hover{background:#FFFFFF;border-color:#FFFFFF}
-@media (max-width:900px){.bi{grid-template-columns:1fr;gap:40px;padding:64px 16px 0}.ex{grid-template-columns:1fr;padding:0 16px}.ex a{min-height:0}.ex em{opacity:1;transform:none}.ap{padding:70px 20px;margin-top:80px}}
+.vs{display:grid;grid-template-columns:1fr 1fr;max-width:1160px;margin:120px auto 0;background:#F7F2EC}
+.vs .tx{padding:70px 64px;align-self:center}
+.vs .k{font-size:11.5px;color:var(--muted)}
+.vs h2{margin:16px 0 14px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.vs p{margin:0 0 30px;max-width:420px;font-size:18px;line-height:1.55}
+.vs .b{display:flex;gap:10px;flex-wrap:wrap}
+.vs .ph{overflow:hidden;min-height:380px}
+.vs .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.vs:hover .ph img{transform:scale(1.04)}
+@media (max-width:900px){.bi{grid-template-columns:1fr;gap:40px;padding:64px 16px 0}.ex{grid-template-columns:1fr;padding:0 16px}.ex a{min-height:0}.ex em{opacity:1;transform:none}.vs{grid-template-columns:1fr;margin:80px 16px 0}.vs .tx{padding:44px 26px}.vs .ph{min-height:260px;order:-1}}
 </style>
 </head>
 <body>
@@ -123,7 +125,10 @@
   <a class="rv" href="#"><i class="sn">03</i><h3>Kontrola autenticity</h3><p>Pravost ověříme i u kousku, který jste koupili jinde.</p><em>→</em></a>
 </section>
 
-<section class="ap"><span class="k sn rv">Návštěva</span><h2 class="rv">Dejte nám vědět předem</h2><p class="rv">Napište, co byste chtěli vidět, a připravíme to na vaši návštěvu.</p><div class="b rv"><a class="dsc fill" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a class="dsc lt" href="tel:+420773155173">Zavolat</a></div></section>
+<section class="vs rv">
+  <div class="tx"><span class="k sn">Návštěva</span><h2>Dejte nám vědět předem</h2><p>Napište, co byste chtěli vidět, a připravíme to na vaši návštěvu.</p><div class="b"><a class="dsc fill" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a class="dsc" href="tel:+420773155173">Zavolat</a></div></div>
+  <div class="ph"><img src="img/e-three.webp" alt="Kabelky Hermès a Louis Vuitton" style="object-position:58% center"></div>
+</section>
 </main>
 <section class="nl">
   <span class="k sn rv">Přednostní novinky</span>

@@ -72,6 +72,20 @@
 .ex p{margin:0;font-size:17px;line-height:1.5}
 .ex em{margin-top:auto;padding-top:24px;font-style:normal;font-size:20px;opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .7s var(--ease)}
 .ex a:hover em{opacity:1;transform:none}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1160px;margin:46px auto 0;padding:0 40px}
+.tp{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:center;background:#F7F2EC;padding:26px}
+.tp .ph{aspect-ratio:4/5;overflow:hidden}
+.tp .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.tp:hover .ph img{transform:scale(1.05)}
+.tp .k{font-size:10.5px;color:var(--muted)}
+.tp h3{margin:10px 0 8px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:19px;letter-spacing:.1em;text-transform:uppercase}
+.tp p{margin:0 0 14px;font-size:16.5px;line-height:1.5;color:#444}
+.tp .tel{display:table;font-size:23px;margin-bottom:18px;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.tp .tel:hover{background-size:100% 1px}
+.tp .b{display:flex;gap:8px;flex-wrap:wrap}
+.tp .dsc{padding:9px 14px 8px;font-size:10.5px}
+@media (max-width:1000px){.tm{grid-template-columns:1fr;padding:0 16px}}
+@media (max-width:520px){.tp{grid-template-columns:110px 1fr;gap:18px;padding:16px}.tp .tel{font-size:19px}}
 .vs{display:grid;grid-template-columns:1fr 1fr;max-width:1160px;margin:120px auto 0;background:#F7F2EC}
 .vs .tx{padding:70px 64px;align-self:center}
 .vs .k{font-size:11.5px;color:var(--muted)}
@@ -103,7 +117,7 @@
     <h1><span><b style="animation-delay:0.10s">Navštivte</b></span> <span><b style="animation-delay:0.22s">nás</b></span> <span><b style="animation-delay:0.34s">Na</b></span> <span><b style="animation-delay:0.46s">Příkopě</b></span></h1>
     <p>Každý kousek si u nás vyzkoušíte a prohlédnete zblízka. Poradíme vám s výběrem i s prodejem.</p>
     <dl><div><dt>Adresa</dt><dd>Na Příkopě 23, Pánská pasáž</dd></div><div><dt>Otevřeno</dt><dd>Pondělí až sobota, 10:30–17:30</dd></div></dl>
-    <div class="b"><a class="dsc fill" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Domluvit návštěvu</a><a class="dsc lt" href="https://maps.google.com/?q=Na+P%C5%99%C3%ADkop%C4%9B+23+Praha" target="_blank" rel="noopener">Otevřít v mapách</a></div>
+    <div class="b"><a class="dsc fill" href="https://unlimitage.reservio.com" target="_blank" rel="noopener">Rezervovat schůzku</a><a class="dsc lt" href="https://maps.google.com/?q=Na+P%C5%99%C3%ADkop%C4%9B+23+Praha" target="_blank" rel="noopener">Otevřít v mapách</a></div>
   </div>
   <div class="im"><div class="arc"><img src="img/e-butik.webp" alt="Butik Unlimitage Na Příkopě" fetchpriority="high" style="object-position:center 40%"></div><div class="sm"><img src="img/e-founder.webp" alt="David Jablonski, zakladatel Unlimitage" style="object-position:center 20%"></div></div>
 </div></section>
@@ -113,20 +127,26 @@
   <div>
     <h2 class="rv">Butik v centru Prahy</h2>
     <p class="lead rv">Najdete nás v Pánské pasáži, pár kroků od Prašné brány. Stovky kousků na jednom místě, které si můžete vzít do ruky a porovnat.</p>
-    <dl><div class="ln"><dt>Adresa</dt><dd>Na Příkopě 23, Pánská pasáž</dd></div><div class="ln"><dt>Otevřeno</dt><dd>Pondělí až sobota, 10:30–17:30</dd></div><div class="ln"><dt>Telefon</dt><dd>+420 773 155 173</dd></div><div class="ln"><dt>E-mail</dt><dd>info@unlimitage.com</dd></div><div class="ln" style="padding:0"></div></dl>
+    <dl><div class="ln"><dt>Adresa</dt><dd>Na Příkopě 23, Pánská pasáž</dd></div><div class="ln"><dt>Otevřeno</dt><dd>Pondělí až sobota, 10:30–17:30</dd></div><div class="ln"><dt>Telefon</dt><dd>+420 773 155 173, +420 724 313 989</dd></div><div class="ln"><dt>E-mail</dt><dd>info@unlimitage.com</dd></div><div class="ln" style="padding:0"></div></dl>
     <div class="b rv"><a class="dsc fill" href="https://maps.google.com/?q=Na+P%C5%99%C3%ADkop%C4%9B+23+Praha" target="_blank" rel="noopener">Otevřít v mapách</a><a class="dsc" href="tel:+420773155173">Zavolat</a></div>
   </div>
 </section>
+
+<section class="ct" style="padding-top:120px" id="kontakt"><h2 class="rv">Náš tým</h2><p class="rv">Zavolejte nebo napište přímo tomu, kdo vám poradí.</p></section>
+<div class="tm">
+  <div class="tp rv"><div class="ph"><img src="img/e-founder.webp" alt="David Jablonski" style="object-position:center 18%"></div><div><span class="k sn">Zakladatel a CEO</span><h3>David Jablonski</h3><p>Kontrola autenticity, výkup a komise, všeobecné dotazy.</p><a class="tel" href="tel:+420773155173">+420 773 155 173</a><div class="b"><a class="dsc" href="https://wa.me/420773155173" target="_blank" rel="noopener">WhatsApp</a><a class="dsc" href="mailto:info@unlimitage.com">E-mail</a></div></div></div>
+  <div class="tp rv"><div class="ph"><img src="img/e-tereza.webp" alt="Tereza" style="object-position:center 22%"></div><div><span class="k sn">Výkup, komise a prodej</span><h3>Tereza</h3><p>Výkup, komisní prodej, nákup v butiku a všeobecné dotazy.</p><a class="tel" href="tel:+420724313989">+420 724 313 989</a><div class="b"><a class="dsc" href="https://wa.me/420724313989" target="_blank" rel="noopener">WhatsApp</a><a class="dsc" href="mailto:info@unlimitage.com">E-mail</a></div></div></div>
+</div>
 
 <section class="ct" style="padding-top:120px"><h2 class="rv">S čím vám v butiku pomůžeme</h2></section>
 <section class="ex">
   <a class="rv" href="maison-kategorie.html"><i class="sn">01</i><h3>Vyzkoušení naživo</h3><p>Připravíme kousky, které vás zajímají, a budeme se věnovat jen vám.</p><em>→</em></a>
   <a class="rv" href="maison-prodat.html"><i class="sn">02</i><h3>Ocenění na místě</h3><p>Přineste kabelku, hodinky nebo šperk. Řekneme vám, jakou mají hodnotu.</p><em>→</em></a>
-  <a class="rv" href="#"><i class="sn">03</i><h3>Kontrola autenticity</h3><p>Pravost ověříme i u kousku, který jste koupili jinde.</p><em>→</em></a>
+  <a class="rv" href="maison-autenticita.html"><i class="sn">03</i><h3>Kontrola autenticity</h3><p>Pravost ověříme i u kousku, který jste koupili jinde.</p><em>→</em></a>
 </section>
 
 <section class="vs rv">
-  <div class="tx"><span class="k sn">Návštěva</span><h2>Dejte nám vědět předem</h2><p>Napište, co byste chtěli vidět, a připravíme to na vaši návštěvu.</p><div class="b"><a class="dsc fill" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a class="dsc" href="tel:+420773155173">Zavolat</a></div></div>
+  <div class="tx"><span class="k sn">Návštěva</span><h2>Dejte nám vědět předem</h2><p>Napište, co byste chtěli vidět, a připravíme to na vaši návštěvu.</p><div class="b"><a class="dsc fill" href="https://unlimitage.reservio.com" target="_blank" rel="noopener">Rezervovat schůzku</a><a class="dsc" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a></div></div>
   <div class="ph"><img src="img/e-three.webp" alt="Kabelky Hermès a Louis Vuitton" style="object-position:58% center"></div>
 </section>
 </main>
@@ -145,7 +165,7 @@
 <footer>
   <div class="ft"><div class="c">
     <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">Volejte: +420 773 155 173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
-    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="#">Kontrola autenticity</a></div>
+    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a></div>
     <div><h4>Právní informace</h4><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Reklamace</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/unlimitage" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>

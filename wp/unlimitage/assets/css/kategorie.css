@@ -1,0 +1,10 @@
+.crumb{max-width:1240px;margin:0 auto;padding:22px 40px 0;font-size:10.5px;color:var(--muted)}
+.flt{display:flex;justify-content:flex-start;align-items:center;max-width:1240px;margin:44px auto 0;padding:16px 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;gap:20px;flex-wrap:wrap}
+.flt div{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.flt #g{padding-right:22px;border-right:1px solid var(--line)}
+.flt #s{margin-left:auto}
+.flt span{color:var(--muted)}
+.flt button{background:none;border:0;cursor:pointer;padding:4px 0;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;border-bottom:1px solid transparent}
+.flt button.on,.flt button:hover{border-color:var(--ink)}
+.pc.hide{display:none}
+@media (max-width:900px){.crumb,.flt{padding-left:16px;padding-right:16px}}

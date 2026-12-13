@@ -1,0 +1,32 @@
+
+/* ===== Doplňky pro WordPress a WooCommerce ===== */
+.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pc .ph{background:#E6D8C8}
+.pc .ph:before{display:none}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transition:transform 1.2s var(--ease)}
+.rv.pc img{transform:scale(1.04)}
+.rv.pc.in img{transform:none}
+.pc:hover .ph img,.rv.pc.in:hover img{transform:scale(1.045)}
+.pc em del,.it em del,.pr del{color:#9A938C;margin-right:10px;font-size:.92em;text-decoration:line-through}
+.pc em ins,.it em ins,.pr ins{text-decoration:none;color:var(--ox)}
+.it .im{background:#E6D8C8}
+.it .im img{width:100%;height:100%;object-fit:cover}
+.sw a{color:inherit}
+[data-add].busy{opacity:.6;pointer-events:none}
+.pg{display:flex;justify-content:center;gap:8px;margin:70px 0 0;font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.1em}
+.pg .page-numbers{min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:0 10px;transition:background .3s,color .3s,border-color .3s}
+.pg .page-numbers.current,.pg a.page-numbers:hover{background:var(--dark);border-color:var(--dark);color:#FFFFFF}
+.wrap{max-width:900px;margin:0 auto;padding:60px 24px 0;font-size:18px;line-height:1.65}
+.wrap h1{margin:0 0 30px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,36px);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.wrap h2,.wrap h3{font-family:'Montserrat',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:16px;margin:40px 0 12px}
+.wrap a{border-bottom:1px solid currentColor}
+.wrap.wide{max-width:1160px}
+.empty{text-align:center;padding:80px 20px;font-size:19px}
+.woocommerce-Price-amount{white-space:nowrap}
+.flt a{background:none;border:0;padding:0 0 4px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);background:linear-gradient(var(--ink),var(--ink)) left bottom/0 1px no-repeat;transition:background-size .45s var(--ease),color .3s}
+.flt a.on,.flt a:hover{color:var(--ink);background-size:100% 1px}
+.crumb a{color:inherit}
+.gal .big{position:relative}
+.gal .big .tgs{position:absolute;left:14px;top:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.gal .big .tag{background:#FFFFFF;color:var(--ink);padding:6px 10px 5px;font-size:9.5px}
+.inf a.br{color:inherit}

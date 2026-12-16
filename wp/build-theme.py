@@ -8,7 +8,7 @@ PAGES = {'navrh-6': 'home', 'maison-kategorie': 'kategorie', 'maison-produkt': '
          'maison-prodat': 'prodat', 'maison-butik': 'butik', 'maison-autenticita': 'autenticita', 'maison-oblibene': 'oblibene',
          'maison-kosik': 'kosik', 'maison-pokladna': 'pokladna', 'maison-dekujeme': 'dekujeme'}
 STATIC_PARTS = ['home', 'zakazka', 'prodat', 'butik', 'autenticita', 'oblibene']   # ostatní šablony jsou psané ručně v PHP
-PAGE_JS = ['home', 'zakazka', 'produkt']
+PAGE_JS = ['home', 'zakazka']  # produkt.js je psaný ručně pro šablonu
 def php(expr): return '<?php echo esc_url(%s); ?>' % expr
 LINKS = [('maison-kategorie.html?g=d', "unl_url('damske')"), ('maison-kategorie.html?g=p', "unl_url('panske')"),
          ('maison-kategorie.html', "unl_url('shop')"), ('maison-produkt.html', "unl_url('shop')"), ('navrh-6.html', "unl_url('home')"),

@@ -259,3 +259,8 @@ add_action('after_switch_theme', function () {
         wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug]);
     }
 });
+
+/* ---------- Pokladna: platbu vykreslujeme v levém sloupci, ne v souhrnu ---------- */
+add_action('init', function () { remove_action('woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20); });
+add_filter('woocommerce_order_button_text', function () { return 'Odeslat objednávku'; });
+add_filter('woocommerce_cart_item_name', function ($name, $item) { return is_checkout() ? esc_html($item['data']->get_name()) : $name; }, 10, 2);

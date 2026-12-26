@@ -11,7 +11,8 @@ elseif ($unl_shop) :
     $step = ['kosik' => 0, 'pokladna' => 1, 'dekujeme' => 2][$unl_key]; ?>
 <ol class="stp sn"><?php foreach (['Košík', 'Objednávka', 'Hotovo'] as $i => $t) : ?><li<?php echo $i <= $step ? ' class="on"' : ''; ?>><i><?php echo $i + 1; ?></i><?php echo esc_html($t); ?></li><?php endforeach; ?></ol>
 <?php if ($unl_key !== 'dekujeme') : ?><section class="kh"><h1><?php echo $unl_key === 'kosik' ? 'Váš košík' : 'Objednávka'; ?></h1></section><?php endif; ?>
-<div class="shopwrap"><?php while (have_posts()) : the_post(); the_content(); endwhile; ?></div>
+<?php /* Košík a pokladnu vykreslujeme přímo, nezávisle na tom, čím je stránka v administraci postavená. */ ?>
+<div class="shopwrap"><?php echo do_shortcode($unl_key === 'kosik' ? '[woocommerce_cart]' : '[woocommerce_checkout]'); ?></div>
 <?php if ($unl_key === 'kosik') : ?>
 <div class="tr">
   <div class="rv"><h4>Záruka originality</h4><p>Pokud by se ukázalo, že kousek není pravý, vrátíme vám peníze.</p></div>

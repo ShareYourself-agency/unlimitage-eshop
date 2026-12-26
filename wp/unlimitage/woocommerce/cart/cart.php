@@ -11,7 +11,7 @@ do_action('woocommerce_before_cart'); ?>
         if (!$p || !$p->exists() || $item['quantity'] <= 0) continue;
         $brand = unl_brand($p->get_id()); ?>
     <div class="cr woocommerce-cart-form__cart-item">
-      <a class="im" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo $p->get_image('unl-card'); ?></a>
+      <a class="im" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo $p->get_image_id() ? wp_get_attachment_image($p->get_image_id(), unl_size($p->get_image_id(), 'unl-card'), false, ['alt' => '']) : wc_placeholder_img('unl-card'); ?></a>
       <div><b class="sn"><?php echo esc_html($brand ? $brand->name : ''); ?></b><span><?php echo esc_html(unl_model($p, $brand)); ?></span><small>Jediný kus · skladem v butiku</small>
         <a class="ul rm" href="<?php echo esc_url(wc_get_cart_remove_url($key)); ?>" aria-label="Odebrat z košíku">Odebrat</a></div>
       <em><?php echo apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($p, $item['quantity']), $item, $key); ?></em>

@@ -301,10 +301,35 @@ s[data-czk]{color:#9A938C;margin-right:10px;font-size:.92em}
 .ck #ship-to-different-address{margin-top:22px}
 .ck .woocommerce-privacy-policy-text{font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:16px}
 .ck .woocommerce-privacy-policy-text a{border-bottom:1px solid currentColor}
-.ck .shop_table tfoot th{width:38%}
+.ck .shop_table tfoot th{width:auto;padding-right:14px}
+.ck .shop_table .product-name{padding-right:14px}
 
 /* ===== Newsletter (formulář vkládá plugin Unlimitage Tools) ===== */
 .nl .unl-news-msg{margin:16px auto 0;font-size:16.5px;color:#FFFFFF;min-height:1em}
 .nl .unl-news-msg:empty{display:none}
 .nl .unl-news-note{margin:14px auto 0;max-width:460px;font-size:13.5px;line-height:1.5;color:#CDBBA6}
 .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Telefon: košík a pokladna ===== */
+.ck>*,.kp>*{min-width:0}
+.amount{white-space:nowrap}
+body .cr em{white-space:nowrap}
+@media (max-width:600px){
+body .stp{padding:30px 8px 0;font-size:9.5px}
+body .stp li{gap:6px}
+body .stp li+li:before{width:12px;margin:0 6px}
+body .stp i{width:22px;height:22px}
+body .cr{grid-template-columns:96px 1fr;gap:16px}
+body .cr em{grid-column:2;font-size:19px}
+.ck .select2-container,.ck .input-text,.ck select,.ck textarea{max-width:100%}
+.ck .shop_table,.ck .shop_table tbody,.ck .shop_table tfoot{display:block;width:100%}
+.ck .shop_table tr{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #E3D8CB;padding:12px 0}
+.ck .shop_table tbody tr:first-child{border-top:0}
+.ck .shop_table td,.ck .shop_table th{display:block;border:0;padding:0}
+.ck .shop_table .woocommerce-shipping-totals{flex-direction:column;gap:8px}
+.ck #shipping_method,.ck .shop_table .woocommerce-shipping-totals td{text-align:left}
+.ck #shipping_method li{justify-content:flex-start}
+.ck .wc_payment_method{padding:16px 14px;gap:4px 12px}
+.ord{padding:0 18px}
+}
+body .cr em span,body .it em span,body .cr em bdi,body .it em bdi{display:inline;font-size:inherit;line-height:inherit}

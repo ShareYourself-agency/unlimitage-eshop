@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '0.1.0');
+define('UNL_VER', '1.0.0');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -19,6 +19,19 @@ add_action('after_setup_theme', function () {
     add_image_size('unl-card', 720, 792, true);
     add_image_size('unl-large', 1400, 1540, false);
 });
+
+/**
+ * Velikost obrázku, která u dané fotky opravdu existuje. Fotky nahrané před nasazením šablony
+ * nemají naše velikosti, proto se použije nejbližší existující a nenačítá se originál.
+ */
+function unl_size($attachment_id, $want) {
+    static $fallback = ['unl-card' => ['woocommerce_single', 'medium_large', 'large', 'woocommerce_thumbnail'], 'unl-large' => ['1536x1536', 'large', 'woocommerce_single', 'medium_large']];
+    $meta = wp_get_attachment_metadata($attachment_id);
+    if (!is_array($meta) || empty($meta['sizes'])) return $want;
+    if (!empty($meta['sizes'][$want])) return $want;
+    foreach ($fallback[$want] ?? [] as $s) if (!empty($meta['sizes'][$s])) return $s;
+    return $want;
+}
 
 /* ---------- Adresy stránek ---------- */
 function unl_page_url($slugs) {
@@ -104,7 +117,7 @@ function unl_card($product, $reveal = true) {
     if (!$product) return '';
     $id = $product->get_id();
     $brand = unl_brand($id);
-    $img = $product->get_image_id() ? wp_get_attachment_image($product->get_image_id(), 'unl-card', false, ['alt' => $product->get_name(), 'loading' => 'lazy']) : wc_placeholder_img('unl-card');
+    $img = $product->get_image_id() ? wp_get_attachment_image($product->get_image_id(), unl_size($product->get_image_id(), 'unl-card'), false, ['alt' => $product->get_name(), 'loading' => 'lazy']) : wc_placeholder_img('unl-card');
     return '<a class="pc' . ($reveal ? ' rv' : ' rv in') . '" href="' . esc_url($product->get_permalink()) . '"><div class="ph"><span class="tgs">' . unl_tags($product) . '</span>'
         . '<button type="button" class="hrt" data-fav="' . $id . '" aria-label="Přidat do oblíbených">' . unl_heart_svg() . '</button>'
         . $img . '<span class="go sn">Zobrazit detail</span></div>'

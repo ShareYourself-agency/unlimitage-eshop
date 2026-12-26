@@ -16,9 +16,9 @@ $parts = get_post_meta($id, '_unl_soucasti', true);
 <div class="crumb sn"><a href="<?php echo esc_url(home_url('/')); ?>">Úvod</a> / <?php if ($brand) : ?><a href="<?php echo esc_url(get_term_link($brand)); ?>"><?php echo esc_html($brand->name); ?></a> / <?php endif; echo esc_html(unl_model($product, $brand)); ?></div>
 <section class="pd">
   <div class="gal">
-    <div class="big real"><span class="tgs"><?php echo unl_tags($product); ?></span><?php if ($images) echo wp_get_attachment_image($images[0], 'unl-large', false, ['id' => 'big', 'alt' => $product->get_name(), 'fetchpriority' => 'high']); else echo wc_placeholder_img('unl-large'); ?></div>
+    <div class="big real"><span class="tgs"><?php echo unl_tags($product); ?></span><?php if ($images) echo wp_get_attachment_image($images[0], unl_size($images[0], 'unl-large'), false, ['id' => 'big', 'alt' => $product->get_name(), 'fetchpriority' => 'high']); else echo wc_placeholder_img('unl-large'); ?></div>
     <?php if (count($images) > 1) : ?>
-    <div class="th" id="th"><?php foreach ($images as $i => $img) : $full = wp_get_attachment_image_url($img, 'unl-large'); ?><button type="button" class="real<?php echo $i ? '' : ' on'; ?>" data-full="<?php echo esc_url($full); ?>"><?php echo wp_get_attachment_image($img, 'thumbnail', false, ['alt' => 'Fotka ' . ($i + 1)]); ?></button><?php endforeach; ?></div>
+    <div class="th" id="th"><?php foreach ($images as $i => $img) : $full = wp_get_attachment_image_url($img, unl_size($img, 'unl-large')); ?><button type="button" class="real<?php echo $i ? '' : ' on'; ?>" data-full="<?php echo esc_url($full); ?>"><?php echo wp_get_attachment_image($img, 'thumbnail', false, ['alt' => 'Fotka ' . ($i + 1)]); ?></button><?php endforeach; ?></div>
     <p class="gn sn">Další fotky jsou neupravené, přímo z butiku</p>
     <?php endif; ?>
   </div>
@@ -30,7 +30,7 @@ $parts = get_post_meta($id, '_unl_soucasti', true);
     <dl class="meta">
       <?php if ($stav && isset($stav_map[$stav])) : ?><dt>Stav</dt><dd><?php echo esc_html($stav_map[$stav]); ?></dd><?php endif; ?>
       <dt>Pravost</dt><dd>100% originál se zárukou originality</dd>
-      <?php if (is_array($parts)) : ?><dt>Součástí</dt><dd class="inc"><?php foreach ($parts_all as $k => $l) : ?><span<?php echo in_array($k, $parts, true) ? '' : ' class="no"'; ?>><?php echo esc_html($l); ?></span><?php endforeach; ?></dd><?php endif; ?>
+      <?php if (is_array($parts) && $parts) : ?><dt>Součástí</dt><dd class="inc"><?php foreach ($parts_all as $k => $l) : ?><span<?php echo in_array($k, $parts, true) ? '' : ' class="no"'; ?>><?php echo esc_html($l); ?></span><?php endforeach; ?></dd><?php endif; ?>
       <dt>Dostupnost</dt><dd><?php echo $product->is_in_stock() ? 'Skladem v butiku Na Příkopě' : 'Prodáno'; ?></dd>
     </dl>
     <div class="cta"><?php if ($product->is_in_stock() && $product->is_purchasable()) : ?><a class="dsc fill" href="<?php echo esc_url($product->add_to_cart_url()); ?>" data-add="<?php echo (int) $id; ?>">Přidat do košíku</a><?php else : ?><a class="dsc fill" href="<?php echo esc_url(unl_url('zakazka')); ?>">Sehnat podobný kousek</a><?php endif; ?><a class="dsc" href="<?php echo esc_url(UNL_IG); ?>" target="_blank" rel="noopener">Zeptat se na Instagramu</a></div>

@@ -302,3 +302,9 @@ s[data-czk]{color:#9A938C;margin-right:10px;font-size:.92em}
 .ck .woocommerce-privacy-policy-text{font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:16px}
 .ck .woocommerce-privacy-policy-text a{border-bottom:1px solid currentColor}
 .ck .shop_table tfoot th{width:38%}
+
+/* ===== Newsletter (formulář vkládá plugin Unlimitage Tools) ===== */
+.nl .unl-news-msg{margin:16px auto 0;font-size:16.5px;color:#FFFFFF;min-height:1em}
+.nl .unl-news-msg:empty{display:none}
+.nl .unl-news-note{margin:14px auto 0;max-width:460px;font-size:13.5px;line-height:1.5;color:#CDBBA6}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

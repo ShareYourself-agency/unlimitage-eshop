@@ -1,0 +1,47 @@
+.unlt{max-width:1080px}
+.unlt-lead{font-size:14px;color:#50575e;margin:6px 0 18px}
+.unlt-card{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:22px 24px 24px;margin:0 0 18px}
+.unlt-card h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:16px}
+.unlt-card h2 i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#4E3B2F;color:#fff;font-style:normal;font-size:12px}
+.unlt-drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 20px;border:2px dashed #c3c4c7;border-radius:4px;background:#F7F2EC;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.unlt-drop:hover,.unlt-drop.is-over,.unlt-drop:focus-within{border-color:#4E3B2F;background:#F1E8DD}
+.unlt-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.unlt-drop strong{font-size:14px}.unlt-drop span{color:#646970}
+.unlt-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.unlt-thumbs:empty{display:none}
+.unlt-thumb{position:relative;width:112px}
+.unlt-thumb img{display:block;width:112px;height:123px;object-fit:cover;border-radius:3px;border:2px solid transparent}
+.unlt-thumb.is-main img{border-color:#4E3B2F}
+.unlt-badge{display:none;position:absolute;top:6px;left:6px;background:#4E3B2F;color:#fff;font-size:10px;padding:2px 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.06em}
+.unlt-thumb.is-main .unlt-badge{display:block}
+.unlt-tools{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.unlt-tools button{background:none;border:0;padding:0;color:#2271b1;cursor:pointer;font-size:12px;text-align:left}
+.unlt-tools button:hover{text-decoration:underline}
+.unlt-tools button[data-act=rm]{color:#b32d2e}
+.unlt-thumb.is-main [data-act=main]{display:none}
+.unlt-preview{display:grid;grid-template-columns:minmax(0,300px) minmax(0,300px) minmax(220px,1fr);gap:20px;margin-top:22px;padding-top:22px;border-top:1px solid #f0f0f1;align-items:start}
+.unlt-pane>span{display:block;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#646970}
+.unlt-frame{position:relative;aspect-ratio:1200/1320;background:#F1E8DD;border-radius:3px;overflow:hidden}
+.unlt-frame img,.unlt-frame canvas{display:block;width:100%;height:100%;object-fit:cover}
+.unlt-busy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;background:rgba(241,232,221,.94);font-size:13px}
+.unlt-busy[hidden]{display:none}
+.unlt-bar{width:70%;height:4px;background:#DCCAB8;border-radius:2px;overflow:hidden}.unlt-bar i{display:block;height:100%;width:0;background:#4E3B2F;transition:width .2s}
+.unlt-choice label{display:block;margin:0 0 8px;font-size:14px}
+.unlt-choice .unlt-also{margin:14px 0 8px}
+.unlt-warn{margin:0 0 12px;padding:10px 12px;background:#fcf9e8;border-left:3px solid #dba617}
+.unlt-preview.use-original .unlt-pane:nth-child(2){opacity:.4}
+.unlt-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.unlt-card p{margin:0 0 14px}
+.unlt-card p>label,.unlt-card p>label+*{display:block}
+.unlt-card p>label{margin-bottom:5px;font-weight:600;font-size:13px}
+.unlt-card input[type=text],.unlt-card select,.unlt-card textarea{width:100%;max-width:none;min-height:38px}
+.unlt-card #unlt-brand-new{margin-top:6px}
+.unlt-half{max-width:calc(50% - 11px)}
+.unlt-name{padding:12px 14px;background:#F7F2EC;border-radius:3px}
+.unlt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 30px}
+.unlt-actions .button-primary{background:#4E3B2F;border-color:#4E3B2F}
+.unlt-actions .button-primary:hover,.unlt-actions .button-primary:focus{background:#6A5242;border-color:#6A5242}
+.unlt-status{font-size:14px}.unlt-status.is-bad{color:#b32d2e;font-weight:600}
+.unlt-done{border-left:4px solid #00a32a}
+[hidden]{display:none!important}
+@media (max-width:900px){.unlt-preview{grid-template-columns:1fr 1fr}.unlt-choice{grid-column:1/-1}.unlt-grid{grid-template-columns:1fr}.unlt-half{max-width:none}}

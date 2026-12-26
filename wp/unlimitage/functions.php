@@ -235,7 +235,9 @@ unl_ajax('unl_watch', function () {
     $id = absint($_POST['id'] ?? 0);
     $email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
     if (!$id || !is_email($email) || get_post_type($id) !== 'product') wp_send_json(['ok' => false]);
-    $list = (array) get_post_meta($id, '_unl_watchers', true);
+    $list = get_post_meta($id, '_unl_watchers', true);
+    if (!is_array($list)) $list = [];
+    if (count($list) >= 500) wp_send_json(['ok' => true]);
     $list[md5(strtolower($email))] = ['email' => $email, 'below' => absint($_POST['below'] ?? 0), 'at' => time()];
     update_post_meta($id, '_unl_watchers', $list);
     wp_send_json(['ok' => true]);

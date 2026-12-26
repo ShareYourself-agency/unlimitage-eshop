@@ -21,7 +21,7 @@ add_action('plugins_loaded', function () {
         }
         public function init_form_fields() {
             $this->form_fields = [
-                'enabled' => ['title' => 'Zapnout', 'type' => 'checkbox', 'label' => 'Nabízet okamžitý převod', 'default' => 'yes'],
+                'enabled' => ['title' => 'Zapnout', 'type' => 'checkbox', 'label' => 'Nabízet okamžitý převod', 'default' => 'no'],
                 'title' => ['title' => 'Název', 'type' => 'text', 'default' => 'Okamžitý převod'],
                 'description' => ['title' => 'Popis', 'type' => 'textarea', 'default' => 'QR kód dostanete hned po odeslání objednávky. Platba dorazí během pár vteřin a kousek je váš.'],
                 'instructions' => ['title' => 'Pokyny v e-mailu', 'type' => 'textarea', 'default' => 'Zaplaťte prosím QR kódem nebo převodem na účet níže. Jako variabilní symbol uveďte číslo objednávky.'],

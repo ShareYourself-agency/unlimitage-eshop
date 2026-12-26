@@ -279,3 +279,14 @@ add_action('after_switch_theme', function () {
 add_action('init', function () { remove_action('woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20); });
 add_filter('woocommerce_order_button_text', function () { return 'Odeslat objednávku'; });
 add_filter('woocommerce_cart_item_name', function ($name, $item) { return is_checkout() ? esc_html($item['data']->get_name()) : $name; }, 10, 2);
+
+/* ---------- Soužití s Elementorem na stávajícím webu ---------- */
+/* Elementor Pro (Theme Builder) jinak nahradí hlavičku, patičku a šablonu produktu svými šablonami. */
+add_action('elementor/theme/register_locations', function ($manager) {
+    foreach (['header', 'footer', 'single', 'archive'] as $location) $manager->register_location($location);
+}, 1);
+add_filter('elementor/theme/need_override_location', '__return_false', 99);
+/* Globální styly Elementoru (kit) by přepisovaly písma a tlačítka šablony. */
+add_filter('body_class', function ($classes) {
+    return array_values(array_filter($classes, function ($c) { return strpos($c, 'elementor-kit-') !== 0; }));
+}, 99);

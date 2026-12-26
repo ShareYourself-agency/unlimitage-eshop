@@ -38,6 +38,13 @@ Nová pole produktu: `_unl_stav` (stav) a `_unl_soucasti` (součásti balení). 
 
 Fotky nahrané před nasazením nemají nové velikosti obrázků (`unl-card`, `unl-large`). Šablona si u nich vezme nejbližší existující velikost, takže přegenerování náhledů není nutné.
 
+## Soužití s pluginy webu (ověřeno v náhledu na ostrém webu 26. 12. 2026)
+
+- **Elementor Pro (Theme Builder):** šablona si hlavičku, patičku, výpis a detail produktu kreslí sama. Šablony Elementoru pro patičku a detail produktu se s ní nepoužijí, v Elementoru ale zůstávají beze změny.
+- **Top Bar:** horní lišta z pluginu se skrývá, šablona má vlastní.
+- **CURCY a GTranslate:** plovoucí přepínače se na počítači skrývají, přepínání je v hlavičce. Na telefonu zůstávají.
+- **Pokladna:** pole IČO a DIČ z Flexible Checkout Fields, doprava i platby Comgate se v nové pokladně zobrazují.
+
 ## Co je potřeba ověřit přímo na webu
 
 Tyhle věci jsme na kopii webu ověřit nemohli, protože závisí na pluginech a nastavení ostrého webu:

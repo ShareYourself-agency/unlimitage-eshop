@@ -38,11 +38,18 @@
   function load(cfg, onProgress) {
     if (session) return Promise.resolve(session);
     if (loading) return loading;
-    ort.env.wasm.wasmPaths = cfg.ortPath;
+    /* Soubory běhového prostředí načítáme sami: některé hostingy neposílají u .mjs a .wasm typ obsahu a prohlížeč je pak odmítne. */
+    var wasmUrl = cfg.ortPath + 'ort-wasm-simd-threaded.wasm';
+    ort.env.wasm.wasmPaths = { mjs: cfg.ortPath + 'ort-wasm-loader.js', wasm: wasmUrl };
     ort.env.wasm.proxy = cfg.proxy !== false; /* výpočet běží mimo hlavní vlákno, stránka nezamrzne */
-    ort.env.wasm.numThreads = (self.crossOriginIsolated && navigator.hardwareConcurrency) ? Math.min(4, navigator.hardwareConcurrency) : 1;
-    loading = fetchModel(cfg.modelUrl, onProgress).then(function (buf) {
-      return ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    ort.env.wasm.numThreads = 1;
+    var wasm = fetch(wasmUrl, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('Soubor pro úpravu fotek se nepodařilo načíst (' + r.status + ').');
+      return r.arrayBuffer();
+    });
+    loading = Promise.all([fetchModel(cfg.modelUrl, onProgress), wasm]).then(function (a) {
+      ort.env.wasm.wasmBinary = a[1];
+      return ort.InferenceSession.create(a[0], { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
     }).then(function (s) { session = s; return s; }).catch(function (e) { loading = null; throw e; });
     return loading;
   }

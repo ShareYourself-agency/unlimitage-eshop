@@ -20,7 +20,7 @@
     <div><h4>Právní informace</h4><a href="<?php echo esc_url(unl_page_url(['obchodni-podminky'])); ?>">Obchodní podmínky</a><?php if (function_exists('get_privacy_policy_url') && get_privacy_policy_url()) : ?><a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Ochrana osobních údajů</a><?php endif; ?><a href="<?php echo esc_url(unl_page_url(['reklamace'])); ?>">Reklamace</a></div>
     <div><h4>Připojte se</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/ByLZ8kzGGeaHOZUGvyNnOV" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>
-  <div class="trust"><span>Pravost ověřujeme přes</span><img src="<?php echo UNL_IMG; ?>entrupy-dark.png" alt="Entrupy" width="294" height="78" loading="lazy"></div>
+  <div class="trust"><div><span>Pravost ověřujeme přes</span><img src="<?php echo UNL_IMG; ?>entrupy-dark.png" alt="Entrupy" width="294" height="78" loading="lazy"><img src="<?php echo UNL_IMG; ?>legitapp-dark.png" alt="Legit App" width="506" height="99" loading="lazy"></div><div class="pay"><span>Platba</span><img src="<?php echo UNL_IMG; ?>pay-applepay.png" alt="Apple Pay" width="389" height="160" loading="lazy"><img src="<?php echo UNL_IMG; ?>pay-mastercard.png" alt="Mastercard" width="300" height="233" loading="lazy"></div></div>
   <div class="end"><?php echo unl_switch(); ?><span><b>© <?php echo esc_html(date('Y')); ?> Unlimitage Prague</b></span></div>
 </footer>
 <?php wp_footer(); ?>

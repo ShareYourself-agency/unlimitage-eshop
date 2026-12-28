@@ -38,7 +38,7 @@
     <div class="nin">
       <div class="nl2"><i class="bar2" id="nbar"></i><span class="k sn">Proč nakupovat u nás</span><a>Záruka originality</a><a>Rychlé vyplacení</a><a>1000+ kousků skladem</a></div>
       <div class="nst">
-        <div class="sl" data-v="100" data-d="0"><b><span>100</span><small>%</small></b><h3>Záruka originality</h3><p>Pravost každého kousku ověřujeme přes Entrupy nebo Legit App. Certifikát dostanete ke každému nákupu.</p><img class="cert" src="<?php echo UNL_IMG; ?>entrupy-light.png" alt="Entrupy" width="294" height="78" loading="lazy"></div>
+        <div class="sl" data-v="100" data-d="0"><b><span>100</span><small>%</small></b><h3>Záruka originality</h3><p>Pravost každého kousku ověřujeme přes Entrupy nebo Legit App. Certifikát dostanete ke každému nákupu.</p><span class="certs"><img src="<?php echo UNL_IMG; ?>entrupy-light.png" alt="Entrupy" width="294" height="78" loading="lazy"><img src="<?php echo UNL_IMG; ?>legitapp-light.png" alt="Legit App" width="506" height="99" loading="lazy"></span></div>
         <div class="sl" data-v="5" data-d="0"><b><span>5</span><small>dní</small></b><h3>Vyplacení výkupu</h3><p>Váš kousek oceníme a férovou cenu vyplatíme do 5 dnů. Expresně i na místě ve stejný den.</p></div>
         <div class="sl" data-v="1000" data-d="0"><b><span>1000</span><small>+</small></b><h3>Luxusních kousků skladem</h3><p>Více než tisíc ověřených kousků máme skladem a připravených k odeslání nebo k vyzkoušení v butiku.</p></div>
       </div>

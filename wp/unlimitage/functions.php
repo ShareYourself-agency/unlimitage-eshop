@@ -316,7 +316,10 @@ add_filter('template_include', function ($tpl) {
     $GLOBALS['unl_virtual'] = $map[$slug];
     return get_template_directory() . '/page.php';
 }, 99);
-add_filter('pre_get_document_title', function ($t) { return empty($GLOBALS['unl_virtual']) ? $t : $GLOBALS['unl_virtual'][1] . ' | ' . get_bloginfo('name'); }, 99);
+/* Titulek nastavujeme až po SEO pluginech (SmartCrawl), které by jinak vypsaly titulek stránky 404. */
+$unl_vt = function ($t) { return empty($GLOBALS['unl_virtual']) ? $t : $GLOBALS['unl_virtual'][1] . ' | ' . get_bloginfo('name'); };
+add_filter('pre_get_document_title', $unl_vt, PHP_INT_MAX);
+add_filter('wds_title', $unl_vt, PHP_INT_MAX);
 
 /* ---------- Úpravy WooCommerce ---------- */
 add_filter('woocommerce_product_get_image', function ($html) { return $html; });

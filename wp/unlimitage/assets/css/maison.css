@@ -417,3 +417,8 @@ html,body{overflow-x:clip}
 /* Přihlášený správce: panel filtru začíná pod lištou WordPressu. */
 .admin-bar .fp{top:32px}
 @media (max-width:782px){.admin-bar .fp{top:46px}}
+/* Logo ověřovací služby */
+body .cert{display:block;height:20px;width:auto;margin:22px auto 0}
+body .acc .bd .cert{height:16px;margin:14px 0 6px}
+footer .trust{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 16px;border-top:1px solid var(--line);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer .trust img{height:15px;width:auto}

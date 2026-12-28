@@ -39,7 +39,7 @@ $parts = get_post_meta($id, '_unl_soucasti', true);
     <div class="acc on"><button type="button">Popis<i>+</i></button><div class="bd"><?php echo wp_kses_post($desc['html']); ?><?php if ($desc['specs']) : ?><dl class="spec"><?php foreach ($desc['specs'] as $k => $v) : ?><div><dt><?php echo esc_html($k); ?></dt><dd><?php echo esc_html($v); ?></dd></div><?php endforeach; ?></dl><?php endif; ?></div></div>
     <?php endif; ?>
     <div class="acc"><button type="button">Doprava a platba<i>+</i></button><div class="bd"><p>Pojištěná doprava zdarma, odesíláme do 24 hodin, nebo si kousek převezmete v butiku. Platit můžete bankovním převodem, kartou, Apple Pay, Google Pay nebo hotově.</p></div></div>
-    <div class="acc"><button type="button">Záruka originality<i>+</i></button><div class="bd"><p>Garantujeme originalitu. Ke každému produktu dostanete certifikát pravosti Entrupy nebo Legit App.</p></div></div>
+    <div class="acc"><button type="button">Záruka originality<i>+</i></button><div class="bd"><p>Garantujeme originalitu. Ke každému produktu dostanete certifikát pravosti Entrupy nebo Legit App.</p><img class="cert" src="<?php echo UNL_IMG; ?>entrupy-dark.png" alt="Entrupy" width="294" height="78" loading="lazy"></div></div>
   </div>
 </section>
 <?php /* Doporučujeme jen kousky, které jsou skladem: nejdřív od stejné značky, zbytek doplníme nejnovějšími. */

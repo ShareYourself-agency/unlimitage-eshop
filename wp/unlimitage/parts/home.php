@@ -22,14 +22,14 @@
 <section class="ct" style="padding-top:70px"><h2 class="rv">Nakupujte podle značky</h2></section>
 <div class="brw rv"><button type="button" class="ar l" aria-label="Předchozí značky" onclick="var s=document.getElementById('brs');s.scrollBy({left:-(s.firstElementChild.offsetWidth+28),behavior:'smooth'})">←</button><button type="button" class="ar r" aria-label="Další značky" onclick="var s=document.getElementById('brs');s.scrollBy({left:s.firstElementChild.offsetWidth+28,behavior:'smooth'})">→</button>
 <div class="brs" id="brs">
-  <a class="br" href="<?php echo esc_url(unl_cat_url('hermes')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-7567.webp" alt="Hermès Birkin 35"></div><h3>Hermès</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('chanel')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-4172.webp" alt="Chanel Chevron Flap"></div><h3>Chanel</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('christian-dior')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-5330.webp" alt="Mini Lady Dior"></div><h3>Dior</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('louis-vuitton')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-6490.webp" alt="Louis Vuitton Alma"></div><h3>Louis Vuitton</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('rolex')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>k-6815.webp" alt="Rolex Datejust"></div><h3>Rolex</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('cartier')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>k-0196.webp" alt="Cartier Love"></div><h3>Cartier</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('gucci')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-4031.webp" alt="Gucci GG Marmont"></div><h3>Gucci</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="<?php echo esc_url(unl_cat_url('celine')); ?>"><div class="ph"><img src="<?php echo UNL_IMG; ?>c-4484.webp" alt="Celine Classic Box"></div><h3>Celine</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('hermes')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-hermes.webp" alt="Detail kabelky Hermès Birkin" loading="lazy"></div><h3>Hermès</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('chanel')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-chanel.webp" alt="Detail prošívané kůže Chanel" loading="lazy"></div><h3>Chanel</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('christian-dior')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-dior.webp" alt="Detail plátna Dior Oblique" loading="lazy"></div><h3>Dior</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('louis-vuitton')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-louis-vuitton.webp" alt="Detail plátna Louis Vuitton Monogram" loading="lazy"></div><h3>Louis Vuitton</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('rolex')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-rolex.webp" alt="Hodinky Rolex Datejust" loading="lazy"></div><h3>Rolex</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('cartier')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-cartier.webp" alt="Hodinky Cartier Panthère" loading="lazy"></div><h3>Cartier</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('gucci')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-gucci.webp" alt="Detail plátna Gucci GG Supreme" loading="lazy"></div><h3>Gucci</h3><span class="ul">Objevit</span></a>
+  <a class="br" href="<?php echo esc_url(unl_cat_url('celine')); ?>"><div class="ph f"><img src="<?php echo UNL_IMG; ?>b-celine.webp" alt="Detail plátna Celine Triomphe" loading="lazy"></div><h3>Celine</h3><span class="ul">Objevit</span></a>
 </div></div>
 
 <section id="sluzby">

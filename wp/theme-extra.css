@@ -233,3 +233,6 @@ html,body{overflow-x:clip}
 .fp footer a{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .fp footer button{flex:1;padding:16px;border:0;background:var(--ink);color:var(--bg);font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:pointer}
 @media (max-width:900px){.fbar,.ftyp,.fchips{padding-left:16px;padding-right:16px}.fbar{margin-top:28px}.fcnt{display:none}.ftyp{gap:22px}.fp header,.fp footer{padding-left:20px;padding-right:20px}.fps{padding:0 20px}}
+/* Přihlášený správce: panel filtru začíná pod lištou WordPressu. */
+.admin-bar .fp{top:32px}
+@media (max-width:782px){.admin-bar .fp{top:46px}}

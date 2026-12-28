@@ -15,7 +15,7 @@ elseif ($unl_shop) :
 <div class="shopwrap"><?php echo do_shortcode($unl_key === 'kosik' ? '[woocommerce_cart]' : '[woocommerce_checkout]'); ?></div>
 <?php if ($unl_key === 'kosik') : ?>
 <div class="tr">
-  <div class="rv"><h4>Záruka originality</h4><p>Pokud by se ukázalo, že kousek není pravý, vrátíme vám peníze.</p></div>
+  <div class="rv"><h4>Záruka originality</h4><p>Ke každému kousku dostanete certifikát pravosti Entrupy nebo Legit App.</p></div>
   <div class="rv"><h4>Pojištěná doprava zdarma</h4><p>Odesíláme do 24 hodin, nebo si kousek převezmete v butiku.</p></div>
   <div class="rv"><h4>Potřebujete poradit?</h4><p>Napište nám na <a class="ul" href="<?php echo esc_url(UNL_IG); ?>" target="_blank" rel="noopener">Instagram</a> nebo <a class="ul" href="<?php echo esc_url(UNL_WA); ?>" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
 </div>

@@ -88,7 +88,7 @@ if ($is_brand && count($st['znacka']) > 1) $title = 'Výběr značek';
 </div>
 <?php $pg = paginate_links(['prev_text' => '←', 'next_text' => '→', 'type' => 'plain']); if ($pg) echo '<nav class="pg" aria-label="Stránkování">' . $pg . '</nav>'; ?>
 <?php else : ?>
-<p class="empty">Tomuto výběru teď nic neodpovídá. <a class="ul" href="<?php echo esc_url(unl_url('zakazka')); ?>">Kousek vám seženeme na zakázku.</a></p>
+<p class="empty">Tomuto výběru teď nic neodpovídá. <a class="ul" href="<?php echo esc_url(unl_url('zakazka')); ?>">Kousek vám seženeme na přání.</a></p>
 <?php endif; ?>
 </main>
 <script>

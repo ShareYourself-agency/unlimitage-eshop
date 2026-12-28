@@ -2,7 +2,7 @@
 <section class="zx">
   <video autoplay muted loop playsinline preload="metadata"><source src="https://videos.pexels.com/video-files/7677321/7677321-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
   <div class="zh">
-    <span class="k sn">Na zakázku</span>
+    <span class="k sn">Seženeme na přání</span>
     <h1><span><b style="animation-delay:0.10s">Seženeme,</b></span> <span><b style="animation-delay:0.22s">co</b></span> <span><b style="animation-delay:0.34s">hledáte</b></span></h1>
     <p>Vyberte značku a model, nebo napište, co hledáte. Kousek podle vašeho přání najdeme a ověříme.</p>
   </div>

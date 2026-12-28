@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '1.2.4');
+define('UNL_VER', '1.2.5');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -304,7 +304,7 @@ unl_ajax('unl_sell', function () {
 });
 
 /* Stránky šablony fungují, i když v administraci ještě nejsou založené (například v náhledu před aktivací). */
-function unl_virtual_pages() { return ['na-zakazku' => ['zakazka', 'Na zakázku'], 'prodat' => ['prodat', 'Prodejte s námi'], 'oblibene' => ['oblibene', 'Oblíbené'], 'kontrola-autenticity' => ['autenticita', 'Kontrola autenticity']]; }
+function unl_virtual_pages() { return ['na-zakazku' => ['zakazka', 'Seženeme na přání'], 'prodat' => ['prodat', 'Prodejte s námi'], 'oblibene' => ['oblibene', 'Oblíbené'], 'kontrola-autenticity' => ['autenticita', 'Kontrola autenticity']]; }
 add_filter('template_include', function ($tpl) {
     if (!is_404()) return $tpl;
     $slug = basename(trim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH), '/'));
@@ -330,7 +330,7 @@ add_filter('woocommerce_is_sold_individually', '__return_true');
 
 /* Stránky, které šablona potřebuje, se při aktivaci založí, pokud chybí. */
 add_action('after_switch_theme', function () {
-    foreach (['na-zakazku' => 'Na zakázku', 'prodat' => 'Prodat', 'oblibene' => 'Oblíbené', 'kontrola-autenticity' => 'Kontrola autenticity', 'kontakt' => 'Kontakt'] as $slug => $title) {
+    foreach (['na-zakazku' => 'Seženeme na přání', 'prodat' => 'Prodat', 'oblibene' => 'Oblíbené', 'kontrola-autenticity' => 'Kontrola autenticity', 'kontakt' => 'Kontakt'] as $slug => $title) {
         if (get_page_by_path($slug)) continue;
         if ($slug === 'prodat' && get_page_by_path('poptat-prodat')) continue;
         wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug]);

@@ -339,7 +339,10 @@ body .cr .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cov
 /* Horní lišta z pluginu Top Bar by zdvojovala lištu šablony. */
 #tpbr_topbar,#tpbr_calltoaction{display:none!important}
 /* Plovoucí přepínače měny a jazyka překážely při prohlížení. Přepínání je v hlavičce, v menu a v patičce. Skrýváme je jen vizuálně, aby překlad dál fungoval. */
-body>.gtranslate_wrapper,body>.woocommerce-multi-currency{position:absolute!important;left:-9999px!important;top:auto!important;opacity:0!important;pointer-events:none!important}
+body>.gtranslate_wrapper{position:absolute!important;left:-9999px!important;right:auto!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+/* Přepínač měn z pluginu skrýváme úplně, měna se přepíná odkazem. */
+body>.woocommerce-multi-currency{display:none!important}
+html,body{overflow-x:clip}
 
 /* ===== Popis produktu: parametry v úsporné tabulce ===== */
 .nw{white-space:nowrap}

@@ -42,8 +42,14 @@ $parts = get_post_meta($id, '_unl_soucasti', true);
     <div class="acc"><button type="button">Záruka originality<i>+</i></button><div class="bd"><p>Garantujeme originalitu. Ke každému produktu dostanete certifikát pravosti Entrupy nebo Legit App.</p></div></div>
   </div>
 </section>
-<?php /* Doporučujeme jen kousky, které jsou skladem. */
-$rel = array_slice(array_filter(array_map('wc_get_product', wc_get_related_products($id, 16)), function ($r) { return $r && $r->is_in_stock(); }), 0, 4); if ($rel) : ?>
+<?php /* Doporučujeme jen kousky, které jsou skladem: nejdřív od stejné značky, zbytek doplníme nejnovějšími. */
+$rel_args = ['status' => 'publish', 'stock_status' => 'instock', 'limit' => 4, 'exclude' => [$id], 'orderby' => 'date', 'order' => 'DESC'];
+$rel = $brand ? wc_get_products($rel_args + ['category' => [$brand->slug]]) : [];
+if (count($rel) < 4) {
+    $have = array_merge([$id], array_map(function ($r) { return $r->get_id(); }, $rel));
+    $rel = array_merge($rel, wc_get_products(['limit' => 4 - count($rel), 'exclude' => $have] + $rel_args));
+}
+if ($rel) : ?>
 <section class="ct"><h2 class="rv">Mohlo by se vám líbit</h2></section>
 <div class="sel"><?php foreach ($rel as $r) echo unl_card($r); ?></div>
 <?php endif; ?>

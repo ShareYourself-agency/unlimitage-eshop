@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '1.1.2');
+define('UNL_VER', '1.2.0');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -385,3 +385,135 @@ add_filter('elementor/theme/need_override_location', '__return_false', 99);
 add_filter('body_class', function ($classes) {
     return array_values(array_filter($classes, function ($c) { return strpos($c, 'elementor-kit-') !== 0; }));
 }, 99);
+
+/* ---------- Filtr podle typu kousku a ceny ----------
+   Typ se určuje ze stávajících kategorií e-shopu a ze slov v názvu produktu,
+   takže není potřeba nic přeřazovat v datech. */
+function unl_typ_rx() {
+    return [
+        'batohy'    => 'backpack|batoh|rucksack',
+        'penezenky' => 'wallet|peněžen|penezen|card holder|cardholder|card case|coin purse|pouzdro na karty',
+        'hodinky'   => 'watch|hodink|rolex|omega|breitling|patek|audemars|hublot|tag heuer|tudor|longines|datejust|submariner|daytona|day-date|speedmaster|seamaster|chronograph|royal oak|nautilus|navitimer| tank | santos ',
+        'boty'      => 'sneaker|shoe| boots | boot |loafer|sandal| pumps | heels | slides | mules |espadril|trainers|tenisk| boty |lodičk|mokasín|slipper',
+        'doplnky'   => ' belt |pásek|opasek|scarf|šátek| šála |sunglasses|brýle|key ?chain|key holder|key ring|klíčenk| charm | cap | hat |čepic|klobouk|gloves|rukavic| tie |kravat|twilly|bandeau|shawl|passport|agenda|phone case|airpods',
+    ];
+}
+function unl_typ_labels() {
+    return ['tasky' => 'Tašky', 'batohy' => 'Batohy', 'sperky' => 'Šperky', 'hodinky' => 'Hodinky', 'penezenky' => 'Peněženky', 'doplnky' => 'Doplňky', 'boty' => 'Boty', 'ostatni' => 'Ostatní'];
+}
+/** Podkategorie Dámské a Pánské rozdělené na tašky, šperky s hodinkami a ostatní. */
+function unl_cat_groups() {
+    static $g = null;
+    if ($g !== null) return $g;
+    $g = ['bags' => [], 'jewel' => [], 'other' => []];
+    foreach (['damska-moda', 'panska-moda'] as $slug) {
+        $root = get_term_by('slug', $slug, 'product_cat');
+        if (!$root) continue;
+        $kids = get_terms(['taxonomy' => 'product_cat', 'parent' => $root->term_id, 'hide_empty' => false]);
+        if (is_wp_error($kids)) continue;
+        foreach ($kids as $k) {
+            if (strpos($k->slug, 'batoh') !== false || strpos($k->slug, 'kabelk') !== false || strpos($k->slug, 'task') !== false) $g['bags'][] = $k->term_id;
+            elseif (strpos($k->slug, 'sperk') !== false || strpos($k->slug, 'hodink') !== false) $g['jewel'][] = $k->term_id;
+            elseif (strpos($k->slug, 'ostatni') !== false) $g['other'][] = $k->term_id;
+        }
+    }
+    return $g;
+}
+/** Podmínky dotazu pro daný typ: [kategorie, výraz v názvu, výraz, který v názvu být nesmí]. */
+function unl_typ_rule($typ) {
+    $rx = unl_typ_rx(); $g = unl_cat_groups();
+    switch ($typ) {
+        case 'tasky':     return [$g['bags'], '', $rx['batohy'] . '|' . $rx['penezenky'], 'wallet on chain'];
+        case 'batohy':    return [[], $rx['batohy'], ''];
+        case 'sperky':    return [$g['jewel'], '', $rx['hodinky']];
+        case 'hodinky':   return [[], $rx['hodinky'], ''];
+        case 'penezenky': return [[], $rx['penezenky'], 'wallet on chain'];
+        case 'doplnky':   return [[], $rx['doplnky'], $rx['penezenky'] . '|' . $rx['hodinky']];
+        case 'boty':      return [[], $rx['boty'], ''];
+        case 'ostatni':   return [$g['other'], '', $rx['batohy'] . '|' . $rx['penezenky'] . '|' . $rx['boty'] . '|' . $rx['doplnky'] . '|' . $rx['hodinky']];
+    }
+    return null;
+}
+function unl_typ_apply($q, $typ) {
+    $rule = unl_typ_rule($typ);
+    if (!$rule) return;
+    if ($rule[0]) {
+        $tax = (array) $q->get('tax_query');
+        $tax[] = ['taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => $rule[0]];
+        $q->set('tax_query', $tax);
+    } elseif (!$rule[1]) {
+        $q->set('post__in', [0]); // kategorie pro tento typ v e-shopu není
+    }
+    $q->set('unl_rx_in', $rule[1]);
+    $q->set('unl_rx_out', $rule[2]);
+    $q->set('unl_rx_keep', isset($rule[3]) ? $rule[3] : '');
+}
+function unl_current_typ() {
+    $t = isset($_GET['typ']) ? sanitize_key(wp_unslash($_GET['typ'])) : '';
+    return isset(unl_typ_labels()[$t]) ? $t : '';
+}
+function unl_current_price() {
+    $od = isset($_GET['cena_od']) ? absint($_GET['cena_od']) : 0;
+    $do = isset($_GET['cena_do']) ? absint($_GET['cena_do']) : 0;
+    return [$od, $do];
+}
+add_action('woocommerce_product_query', function ($q) {
+    if ($t = unl_current_typ()) unl_typ_apply($q, $t);
+    $st = unl_filter_state();
+    $tax = (array) $q->get('tax_query');
+    if ($st['pro']) { $root = get_term_by('slug', $st['pro'] === 'damske' ? 'damska-moda' : 'panska-moda', 'product_cat'); if ($root) $tax[] = ['taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => [$root->term_id]]; }
+    if ($st['znacka']) $tax[] = ['taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $st['znacka']];
+    if ($st['pro'] || $st['znacka']) $q->set('tax_query', $tax);
+    if ($st['sklad']) { $meta = (array) $q->get('meta_query'); $meta[] = ['key' => '_stock_status', 'value' => 'instock']; $q->set('meta_query', $meta); }
+    list($od, $do) = unl_current_price();
+    if ($od || $do) {
+        $meta = (array) $q->get('meta_query');
+        $meta[] = ['key' => '_price', 'value' => [$od, $do ?: 999999999], 'compare' => 'BETWEEN', 'type' => 'NUMERIC'];
+        $q->set('meta_query', $meta);
+    }
+});
+add_filter('posts_where', function ($where, $q) {
+    global $wpdb;
+    $title = "CONCAT(' ', LOWER({$wpdb->posts}.post_title), ' ')";
+    if ($in = $q->get('unl_rx_in')) $where .= $wpdb->prepare(" AND $title REGEXP %s", $in);
+    if ($out = $q->get('unl_rx_out')) {
+        $keep = $q->get('unl_rx_keep');
+        $where .= $keep ? $wpdb->prepare(" AND ($title NOT REGEXP %s OR $title REGEXP %s)", $out, $keep) : $wpdb->prepare(" AND $title NOT REGEXP %s", $out);
+    }
+    return $where;
+}, 10, 2);
+/** Počty kousků podle typu, aby se ve filtru nenabízel prázdný typ. */
+function unl_typ_counts() {
+    $c = get_transient('unl_typ_counts');
+    if (is_array($c)) return $c;
+    $c = [];
+    foreach (array_keys(unl_typ_labels()) as $t) {
+        $q = new WP_Query();
+        $q->set('post_type', 'product'); $q->set('post_status', 'publish'); $q->set('posts_per_page', 1); $q->set('fields', 'ids');
+        unl_typ_apply($q, $t);
+        $q->query($q->query_vars);
+        $c[$t] = (int) $q->found_posts;
+    }
+    set_transient('unl_typ_counts', $c, HOUR_IN_SECONDS);
+    return $c;
+}
+add_action('save_post_product', function () { delete_transient('unl_typ_counts'); });
+/** Stupně posuvníku ceny v Kč; poslední znamená bez horní hranice. */
+function unl_price_steps() {
+    return [0, 5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 250000, 500000, 1000000, 0];
+}
+function unl_price_label($czk) {
+    $v = function_exists('wmc_get_price') ? wmc_get_price($czk) : $czk;
+    return html_entity_decode(wp_strip_all_tags(wc_price($v, ['decimals' => 0])), ENT_QUOTES, 'UTF-8');
+}
+
+/** Stav filtru z adresy: pro koho, typ, značky, cena, jen skladem. */
+function unl_filter_state() {
+    $pro = isset($_GET['pro']) ? sanitize_key(wp_unslash($_GET['pro'])) : '';
+    $zn = isset($_GET['znacka']) ? array_filter(array_map('sanitize_title', (array) wp_unslash($_GET['znacka']))) : [];
+    list($od, $do) = unl_current_price();
+    return ['pro' => in_array($pro, ['damske', 'panske'], true) ? $pro : '', 'typ' => unl_current_typ(), 'znacka' => array_values(array_slice($zn, 0, 30)), 'cena_od' => $od, 'cena_do' => $do, 'sklad' => empty($_GET['sklad']) ? 0 : 1];
+}
+function unl_kousky($n) {
+    return number_format_i18n($n) . ' ' . ($n === 1 ? 'kousek' : ($n >= 2 && $n <= 4 ? 'kousky' : 'kousků'));
+}

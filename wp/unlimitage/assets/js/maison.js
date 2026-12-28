@@ -16,7 +16,7 @@ var ui=document.createElement('div');
 ui.innerHTML='<div class="ov" data-close></div>'+
 '<aside class="dw l" id="p-menu" aria-label="Menu"><div class="h sn"><span>Menu</span>'+X+'</div><div class="mn">'+
 '<button type="button" class="ms" data-open="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>Hledat značku nebo model</button>'+
-'<h5>Nakupovat</h5><a href="'+u.shop+'">Nově naskladněno</a><a href="'+u.damske+'">Dámské</a><a href="'+u.panske+'">Pánské</a><a href="'+u.zakazka+'">Na zakázku</a>'+
+'<h5>Nakupovat</h5><a href="'+u.shop+'">Nově naskladněno</a><a href="'+u.damske+'">Dámské</a><a href="'+u.panske+'">Pánské</a><a href="'+u.zakazka+'">Seženeme na přání</a>'+
 '<h5>Značky</h5><div class="tg">'+(U.brands||[]).map(function(b){return '<a href="'+b.u+'">'+esc(b.n)+'</a>'}).join('')+'<a href="'+u.znacky+'">Všechny značky</a></div>'+
 '<h5>Unlimitage</h5><a href="'+u.oblibene+'">Oblíbené</a><a href="'+u.prodat+'">Prodejte s námi</a><a href="'+u.autenticita+'">Kontrola autenticity</a><a href="'+u.onas+'">O nás</a><a href="'+u.butik+'">Butik Na Příkopě</a><a href="'+u.butik+'#kontakt">Kontakty</a><a href="'+u.ucet+'">Můj účet</a>'+
 '<h5>Jazyk a měna</h5><div id="msw"></div>'+

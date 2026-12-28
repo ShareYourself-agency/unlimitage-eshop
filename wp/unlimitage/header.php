@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 $unl_solid = !is_front_page() && unl_page_key() !== 'prodat';
 $unl_at = is_front_page() ? 140 : 220;
 function unl_nav() {
-    $items = [['Novinky', unl_url('shop'), ''], ['Dámské', unl_url('damske'), ''], ['Pánské', unl_url('panske'), ''], ['Značky', '#', ' data-open="menu"'], ['Hodinky', unl_cat_url('sperky-a-hodinky-panska-moda'), ''], ['Šperky', unl_cat_url('sperky-a-hodinky'), ''], ['Na zakázku', unl_url('zakazka'), ''], ['Prodat', unl_url('prodat'), ''], ['Butik', unl_url('butik'), '']];
+    $items = [['Novinky', unl_url('shop'), ''], ['Dámské', unl_url('damske'), ''], ['Pánské', unl_url('panske'), ''], ['Značky', '#', ' data-open="menu"'], ['Hodinky', add_query_arg('typ', 'hodinky', unl_url('shop')), ''], ['Šperky', add_query_arg('typ', 'sperky', unl_url('shop')), ''], ['Seženeme na přání', unl_url('zakazka'), ''], ['Prodat', unl_url('prodat'), ''], ['Butik', unl_url('butik'), '']];
     $h = '';
     foreach ($items as $i) $h .= '<a href="' . esc_url($i[1]) . '"' . $i[2] . '>' . esc_html($i[0]) . '</a>';
     return $h;

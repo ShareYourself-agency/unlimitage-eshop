@@ -97,7 +97,7 @@
 .sr:hover em{transform:translateX(10px)}
 .srv .last{height:1px}
 
-.btw{background:#F7F2EC;margin-top:130px;padding:110px 0}
+.btw{background:#EFE6DA;margin-top:130px;padding:110px 0}
 .bt{display:grid;grid-template-columns:1.05fr 1fr;gap:100px;align-items:center;max-width:1240px;margin:0 auto;padding:0 40px}
 .bt .ph{position:relative;padding:0 70px 60px 0}
 .bt .ph .m{aspect-ratio:4/5;overflow:hidden}
@@ -114,6 +114,24 @@
 .bt dd{margin:0}
 .bt .b{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:900px){.story{height:auto}.story .pin{position:static;height:auto;overflow:visible;padding:80px 0 0}.stt{position:static;transform:none!important;padding:0 20px}.stt h2 span{opacity:1}.cds{position:static;grid-template-columns:1fr;gap:44px;padding:0 16px;margin-top:50px}.cd{transform:none!important;opacity:1!important}.cd .ph{height:56vw}.brs{grid-template-columns:1fr 1fr;gap:26px 14px;padding:0 16px}.numw{height:auto;margin-top:80px}.numw .pin{position:relative;height:auto;padding:70px 0}.nin{position:relative;display:block;padding:0 20px}.nl2,.ncnt{display:none}.nst{height:auto;display:grid;gap:60px}.sl{position:static;opacity:1!important;transform:none!important}.sl b{font-size:22vw}.srv{padding:0 16px}.sr{grid-template-columns:36px 1fr auto;gap:12px;padding:24px 6px}.sr p{grid-column:2/3;grid-row:2}.sr em{grid-row:1/3;grid-column:3}.btw{margin-top:80px;padding:60px 0}.bt{grid-template-columns:1fr;gap:44px;padding:0 16px}.bt .ph{padding:0 40px 40px 0}}
+.sellw{background:var(--panel)}
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:110px;max-width:1160px;margin:0 auto;padding:100px 40px;align-items:start}
+.sell h2{margin:0 0 16px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
+.sell .lead{margin:0 0 26px;font-size:18px;line-height:1.55}
+.sell ul{list-style:none;margin:0;padding:0}
+.sell li{padding:14px 0;border-top:1px solid #D9CCBB;font-size:17px}
+.sell li b{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.fm{padding-top:6px}
+.fm label{display:block;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}
+.fm input,.fm select{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:17px;padding:8px 0 11px;margin-bottom:28px;outline:none;border-radius:0}
+.fm .r{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.fm .dsc{width:100%;padding:18px}
+.fm .up{display:block;border:1px solid #D9CCBB;background:var(--bg);padding:30px 20px;text-align:center;margin-bottom:28px;cursor:pointer;transition:border-color .3s;font-family:'EB Garamond',serif!important;font-size:16px;letter-spacing:.02em!important;text-transform:none!important;color:var(--ink)}
+.fm .up:hover{border-color:var(--ink)}
+.fm .up b{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
+.fm .fmsg{margin:14px 0 0;text-align:center;font-size:16.5px;min-height:1em}.fm .fmsg:empty{display:none}.fm .fmsg.bad{color:var(--ox)}
+.fm small{display:block;text-align:center;margin-top:18px;font-size:16px}
+@media (max-width:900px){.sell{grid-template-columns:1fr;gap:44px;padding:64px 16px}.fm .r{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -132,7 +150,7 @@
 <section class="hero">
   <img src="img/e-birkin.webp" alt="Hermès Birkin s hedvábným šátkem">
   <canvas id="dust"></canvas>
-  <div class="cap"><span class="k sn">Ověřený luxury second hand · Praha</span><h1><span><b style="animation-delay:0.35s">Ikony</b></span> <span><b style="animation-delay:0.47s">s</b></span> <span><b style="animation-delay:0.59s">příběhem</b></span></h1><p>Hermès, Chanel, Dior a Louis Vuitton. Každý kousek ověřený a připravený na další kapitolu.</p><a class="dsc lt" href="#vyber">Objevit kolekci</a></div>
+  <div class="cap"><span class="k sn">Ověřený luxury second hand · Praha</span><h1><span><b style="animation-delay:0.35s">Ikony</b></span> <span><b style="animation-delay:0.47s">s</b></span> <span><b style="animation-delay:0.59s">příběhem</b></span></h1><p>Hermès, Chanel, Dior a Louis Vuitton. Každý kousek ověřený a připravený na další kapitolu.</p><a class="dsc lt" href="#vyber">Produkty skladem</a></div>
   <span class="sc" aria-hidden="true"></span>
 </section>
 
@@ -143,8 +161,8 @@
 <section class="story" id="story"><div class="pin">
   <div class="stt" id="stt"><span class="k sn">Co děláme</span><h2 id="stm">Vybíráme, ověřujeme a předáváme dál ikony luxusní módy. Kabelky, hodinky a šperky, které si zaslouží další kapitolu.</h2></div>
   <div class="cds">
-    <a class="cd" href="maison-kategorie.html"><div class="ph"><img src="img/e-birkin.webp" alt="Hermès Birkin se šátkem" style="object-position:center 42%"></div><i class="sn">01 · Nákup</i><h3>Ověřené kousky</h3><p>Každý se zárukou originality.</p><span class="go"><span>Nakupovat</span><b>→</b></span></a>
-    <a class="cd" href="maison-prodat.html"><div class="ph"><img src="img/e-three.webp" alt="Kabelky Hermès a Louis Vuitton" style="object-position:55% center"></div><i class="sn">02 · Prodej</i><h3>Výkup, komise, výměna</h3><p>Výkup vyplatíme do 5 dnů, expresně i ve stejný den.</p><span class="go"><span>Prodat s námi</span><b>→</b></span></a>
+    <a class="cd" href="maison-kategorie.html"><div class="ph"><img src="img/e-birkin.webp" alt="Hermès Birkin se šátkem" style="object-position:center 42%"></div><i class="sn">01 · Nákup</i><h3>Ověřené produkty</h3><p>Každý s certifikátem pravosti.</p><span class="go"><span>Nakupovat</span><b>→</b></span></a>
+    <a class="cd" href="maison-prodat.html"><div class="ph"><img src="img/e-three.webp" alt="Kabelky Hermès a Louis Vuitton" style="object-position:55% center"></div><i class="sn">02 · Prodej</i><h3>Výkup, komise, výměna</h3><p>O vaše kousky se postaráme a peníze rychle vyplatíme.</p><span class="go"><span>Prodejte s námi</span><b>→</b></span></a>
     <a class="cd" href="maison-zakazka.html"><div class="ph"><img src="img/e-kelly.webp" alt="Kabelky Hermès Kelly" style="object-position:center 45%"></div><i class="sn">03 · Na zakázku</i><h3>Najdeme, co hledáte</h3><p>Konkrétní Birkin, Kelly nebo Rolex seženeme a ověříme.</p><span class="go"><span>Co umíme sehnat</span><b>→</b></span></a>
   </div>
 </div></section>
@@ -166,24 +184,42 @@
   <div class="numw" id="numw"><div class="pin">
     <video autoplay muted loop playsinline preload="metadata"><source src="https://videos.pexels.com/video-files/7677321/7677321-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
     <div class="nin">
-      <div class="nl2"><i class="bar2" id="nbar"></i><span class="k sn">Proč nakupovat u nás</span><a>Záruka originality</a><a>Rychlé vyplacení</a><a>Garance odkupu</a></div>
+      <div class="nl2"><i class="bar2" id="nbar"></i><span class="k sn">Proč nakupovat u nás</span><a>Záruka originality</a><a>Rychlé vyplacení</a><a>1000+ kousků skladem</a></div>
       <div class="nst">
         <div class="sl" data-v="100" data-d="0"><b><span>100</span><small>%</small></b><h3>Záruka originality</h3><p>Na každý kousek dáváme záruku originality. Pokud by se ukázal opak, vrátíme vám peníze.</p></div>
         <div class="sl" data-v="5" data-d="0"><b><span>5</span><small>dní</small></b><h3>Vyplacení výkupu</h3><p>Váš kousek oceníme a férovou cenu vyplatíme do 5 dnů. Expresně i na místě ve stejný den.</p></div>
-        <div class="sl" data-v="12" data-d="0"><b><span>12</span><small>měsíců</small></b><h3>Garance zpětného odkupu</h3><p>Vybrané kousky od vás odkoupíme zpět za předem danou cenu.</p></div>
+        <div class="sl" data-v="1000" data-d="0"><b><span>1000</span><small>+</small></b><h3>Luxusních kousků skladem</h3><p>Více než tisíc ověřených kousků máme skladem a připravených k odeslání nebo k vyzkoušení v butiku.</p></div>
       </div>
     </div>
     <span class="ncnt sn" id="ncnt">01 / 03</span>
   </div></div>
   <div class="srv">
-    <a class="sr ln" href="maison-prodat.html"><i class="sn">01</i><h3>Výkup a komise</h3><p>Férová cena vyplacená do 5 dnů, nebo vyšší částka v komisním prodeji.</p><em>→</em></a>
-    <a class="sr ln" href="maison-prodat.html"><i class="sn">02</i><h3>Trade-in</h3><p>Vyměňte svůj kousek za kredit na další nákup u nás.</p><em>→</em></a>
-    <a class="sr ln" href="#"><i class="sn">03</i><h3>Garance odkupu</h3><p>Vybrané kousky odkoupíme zpět za předem danou cenu.</p><em>→</em></a>
+    <a class="sr ln" href="maison-prodat.html"><i class="sn">01</i><h3>Výkup</h3><p>Váš kousek oceníme a peníze rychle vyplatíme.</p><em>→</em></a>
+    <a class="sr ln" href="maison-prodat.html"><i class="sn">02</i><h3>Komise</h3><p>O prodej se postaráme, abyste za svůj kousek dostali co nejvíce.</p><em>→</em></a>
+    <a class="sr ln" href="maison-prodat.html"><i class="sn">03</i><h3>Výměna</h3><p>Vyměňte svůj kousek za jiný. Výkupní cenu odečteme z ceny vybraného kousku.</p><em>→</em></a>
     <a class="sr ln" href="maison-zakazka.html"><i class="sn">04</i><h3>Na zakázku</h3><p>Sháníme konkrétní Birkin, Kelly i Rolex.</p><em>→</em></a>
     <a class="sr ln" href="#"><i class="sn">05</i><h3>Kontrola autenticity</h3><p>Ověříme i kabelku, kterou jste koupili jinde.</p><em>→</em></a>
     <div class="last ln"></div>
   </div>
 </section>
+
+<div class="sellw" id="prodejte"><section class="sell">
+  <div>
+    <span class="k sn rv">Výkup, komise, výměna</span>
+    <h2 class="rv">Prodejte s námi</h2>
+    <p class="lead rv">Pošlete nám fotky a řekněte, co prodáváte. Ozveme se vám s nabídkou.</p>
+    <ul class="rv"><li><b>Výkup</b>Váš kousek oceníme a peníze rychle vyplatíme.</li><li><b>Komise</b>O prodej se postaráme, abyste za svůj kousek dostali co nejvíce.</li><li><b>Výměna</b>Výkupní cenu odečteme z ceny jiného kousku, který si u nás vyberete.</li></ul>
+  </div>
+  <form class="fm rv" data-sell novalidate>
+    <div class="r"><div><label for="hsc">Co prodáváte</label><select id="hsc" name="typ"><option>Kabelku</option><option>Hodinky</option><option>Šperk</option><option>Doplněk</option></select></div><div><label for="hsz">Značka a model</label><input id="hsz" name="model" placeholder="např. Hermès Kelly 28"></div></div>
+    <label class="up" for="hsf"><b>Nahrát fotky</b><span data-up>Přetáhněte sem nebo vyberte z telefonu</span><input id="hsf" name="fotky" type="file" multiple accept="image/*" style="display:none"></label>
+    <div class="r"><div><label for="hsj">Jméno</label><input id="hsj" name="jmeno" autocomplete="name"></div><div><label for="hst">Telefon nebo e-mail</label><input id="hst" name="kontakt" required></div></div>
+    <input type="text" name="web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="dsc fill" type="submit">Chci nabídku</button>
+    <p class="fmsg" role="status" aria-live="polite"></p>
+    <small>Nebo rovnou pošlete fotky na <a class="ul" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Instagram</a> nebo <a class="ul" href="https://wa.me/420773155173" target="_blank" rel="noopener">WhatsApp</a></small>
+  </form>
+</section></div>
 
 <div class="btw" id="butik"><section class="bt">
   <div class="ph rv"><div class="m"><img src="img/e-butik.webp" alt="Butik Unlimitage Na Příkopě" style="object-position:center 45%"></div><div class="s"><img src="img/e-founder.webp" alt="David Jablonski, zakladatel Unlimitage" style="object-position:center 20%"></div></div>
@@ -199,7 +235,7 @@
 <section class="nl">
   <span class="k sn rv">Přednostní novinky</span>
   <h2 class="rv">Buďte u nových kousků první</h2>
-  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinách a na Instagramu. Na web se dostanou až potom.</p>
+  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinkách. Na Instagram a web se dostanou později.</p>
   <div class="ch">
     <a class="rv" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><b>Instagram</b><span>@unlimitageprague</span><em>Sledovat →</em></a>
     <a class="rv" href="https://chat.whatsapp.com/ByLZ8kzGGeaHOZUGvyNnOV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19L4 20z"/><path d="M9.300 8.800c0 3 2.600 5.600 5.600 5.600l1-1.500-2-.9-.8.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.8-.9-2-1.600.9z"/></svg><b>WhatsApp</b><span>Skupina s novinkami</span><em>Přidat se →</em></a>
@@ -210,8 +246,8 @@
 </section>
 <footer>
   <div class="ft"><div class="c">
-    <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">Volejte: +420 773 155 173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
-    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a></div>
+    <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">+420&nbsp;773&nbsp;155&nbsp;173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
+    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Seženeme na přání</a><a href="maison-prodat.html">Prodejte s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a></div>
     <div><h4>Právní informace</h4><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Reklamace</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/ByLZ8kzGGeaHOZUGvyNnOV" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>

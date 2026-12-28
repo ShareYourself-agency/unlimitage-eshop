@@ -12,7 +12,7 @@
 .th h1{margin:28px 0 14px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,36px);letter-spacing:.12em;text-transform:uppercase}
 .th p{margin:0 auto;font-size:18px;line-height:1.55}
 .th .no{margin-top:22px;font-size:11px;color:var(--muted)}
-.py{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;max-width:680px;margin:44px auto 0;padding:30px 34px;background:#F7F2EC;text-align:left}
+.py{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;max-width:680px;margin:44px auto 0;padding:30px 34px;background:#EFE6DA;text-align:left}
 .py .qr{width:132px;height:132px;background:repeating-conic-gradient(var(--ink) 0 25%,#FFFFFF 0 50%) 0 0/22px 22px;border:10px solid #FFFFFF;outline:1px solid var(--line)}
 .py h3{margin:0 0 10px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .py p{margin:0 0 12px;font-size:16.5px;line-height:1.5}

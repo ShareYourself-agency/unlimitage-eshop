@@ -136,6 +136,7 @@ function unl_row($product, $extra = '') {
 
 /* ---------- Styly a skripty ---------- */
 function unl_page_key() {
+    if (!empty($GLOBALS['unl_virtual'])) return $GLOBALS['unl_virtual'][0];
     if (is_front_page()) return 'home';
     if (function_exists('is_product') && is_product()) return 'produkt';
     if (function_exists('is_shop') && (is_shop() || is_product_taxonomy() || is_search())) return 'kategorie';
@@ -223,9 +224,21 @@ function unl_cart_payload() {
     }
     return ['html' => $html, 'count' => $cart->get_cart_contents_count()];
 }
+/**
+ * Kontrolní kód vyžadujeme jen u přihlášených. Nepřihlášeným ho stránková cache může podat už propadlý
+ * a košík by pak nešel použít (WooCommerce ho u přidání do košíku také nevyžaduje).
+ */
+function unl_guard() { if (is_user_logged_in()) check_ajax_referer('unl', 'nonce'); }
+function unl_throttle($key, $max, $minutes) {
+    $k = 'unl_' . $key . '_' . md5($_SERVER['REMOTE_ADDR'] ?? 'x');
+    $n = (int) get_transient($k);
+    if ($n >= $max) return false;
+    set_transient($k, $n + 1, $minutes * MINUTE_IN_SECONDS);
+    return true;
+}
 unl_ajax('unl_cart', function () { wp_send_json(unl_cart_payload()); });
 unl_ajax('unl_add', function () {
-    check_ajax_referer('unl', 'nonce');
+    unl_guard();
     $id = absint($_POST['id'] ?? 0);
     $p = $id ? wc_get_product($id) : null;
     $ok = false; $msg = '';
@@ -238,13 +251,13 @@ unl_ajax('unl_add', function () {
     wp_send_json(array_merge(unl_cart_payload(), ['ok' => $ok, 'msg' => $msg]));
 });
 unl_ajax('unl_remove', function () {
-    check_ajax_referer('unl', 'nonce');
+    unl_guard();
     WC()->cart->remove_cart_item(sanitize_text_field(wp_unslash($_POST['key'] ?? '')));
     wp_send_json(unl_cart_payload());
 });
 /* Hlídání slevy: e-mail a cílová cena se uloží k produktu; odeslání řeší plugin Unlimitage Tools. */
 unl_ajax('unl_watch', function () {
-    check_ajax_referer('unl', 'nonce');
+    unl_guard();
     $id = absint($_POST['id'] ?? 0);
     $email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
     if (!$id || !is_email($email) || get_post_type($id) !== 'product') wp_send_json(['ok' => false]);
@@ -255,6 +268,55 @@ unl_ajax('unl_watch', function () {
     update_post_meta($id, '_unl_watchers', $list);
     wp_send_json(['ok' => true]);
 });
+
+/* Poptávka na prodej: e-mail do butiku s fotkami v příloze. */
+unl_ajax('unl_sell', function () {
+    if (!empty($_POST['web'])) wp_send_json(['ok' => true, 'msg' => 'Děkujeme, ozveme se vám s nabídkou.']); /* past na roboty */
+    $kontakt = sanitize_text_field(wp_unslash($_POST['kontakt'] ?? ''));
+    if (mb_strlen($kontakt) < 5) wp_send_json(['ok' => false, 'msg' => 'Vyplňte prosím telefon nebo e-mail.']);
+    if (!unl_throttle('sell', 5, 30)) wp_send_json(['ok' => false, 'msg' => 'Příliš mnoho pokusů. Zkuste to prosím později, nebo nám napište na WhatsApp.']);
+    $typ = sanitize_text_field(wp_unslash($_POST['typ'] ?? ''));
+    $model = sanitize_text_field(wp_unslash($_POST['model'] ?? ''));
+    $jmeno = sanitize_text_field(wp_unslash($_POST['jmeno'] ?? ''));
+    $files = []; $dir = '';
+    if (!empty($_FILES['fotky']['tmp_name']) && is_array($_FILES['fotky']['tmp_name'])) {
+        $dir = trailingslashit(get_temp_dir()) . 'unl-sell-' . wp_generate_password(12, false);
+        foreach ($_FILES['fotky']['tmp_name'] as $i => $tmp) {
+            if (count($files) >= 8 || !$tmp || !is_uploaded_file($tmp) || $_FILES['fotky']['size'][$i] > 8 * MB_IN_BYTES) continue;
+            $info = @getimagesize($tmp);
+            $ext = $info ? ([IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2]] ?? '') : '';
+            if ($ext === '') continue;
+            if (!is_dir($dir) && !wp_mkdir_p($dir)) break;
+            $to = $dir . '/fotka-' . (count($files) + 1) . '.' . $ext;
+            if (@move_uploaded_file($tmp, $to)) $files[] = $to;
+        }
+    }
+    $to = apply_filters('unl_sell_recipient', 'info@unlimitage.com');
+    $body = "Nová poptávka na prodej z webu\n\n"
+        . "Co prodává: $typ\nZnačka a model: " . ($model !== '' ? $model : '–') . "\nJméno: " . ($jmeno !== '' ? $jmeno : '–') . "\nKontakt: $kontakt\nFotek v příloze: " . count($files) . "\n";
+    $headers = [];
+    if (is_email($kontakt)) $headers[] = 'Reply-To: ' . $kontakt;
+    $sent = wp_mail($to, 'Poptávka na prodej: ' . ($model !== '' ? $model : $typ), $body, $headers, $files);
+    foreach ($files as $f) @unlink($f);
+    if ($dir && is_dir($dir)) @rmdir($dir);
+    if (!$sent) wp_send_json(['ok' => false, 'msg' => 'Odeslání se nepovedlo. Napište nám prosím na WhatsApp nebo Instagram.']);
+    wp_send_json(['ok' => true, 'msg' => 'Děkujeme, ozveme se vám s nabídkou.']);
+});
+
+/* Stránky šablony fungují, i když v administraci ještě nejsou založené (například v náhledu před aktivací). */
+function unl_virtual_pages() { return ['na-zakazku' => ['zakazka', 'Na zakázku'], 'prodat' => ['prodat', 'Prodejte s námi'], 'oblibene' => ['oblibene', 'Oblíbené'], 'kontrola-autenticity' => ['autenticita', 'Kontrola autenticity']]; }
+add_filter('template_include', function ($tpl) {
+    if (!is_404()) return $tpl;
+    $slug = basename(trim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH), '/'));
+    $map = unl_virtual_pages();
+    if (!isset($map[$slug])) return $tpl;
+    global $wp_query;
+    $wp_query->is_404 = false;
+    status_header(200);
+    $GLOBALS['unl_virtual'] = $map[$slug];
+    return get_template_directory() . '/page.php';
+}, 99);
+add_filter('pre_get_document_title', function ($t) { return empty($GLOBALS['unl_virtual']) ? $t : $GLOBALS['unl_virtual'][1] . ' | ' . get_bloginfo('name'); }, 99);
 
 /* ---------- Úpravy WooCommerce ---------- */
 add_filter('woocommerce_product_get_image', function ($html) { return $html; });
@@ -279,6 +341,39 @@ add_action('after_switch_theme', function () {
 add_action('init', function () { remove_action('woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20); });
 add_filter('woocommerce_order_button_text', function () { return 'Odeslat objednávku'; });
 add_filter('woocommerce_cart_item_name', function ($name, $item) { return is_checkout() ? esc_html($item['data']->get_name()) : $name; }, 10, 2);
+
+/* ---------- Popis produktu ---------- */
+/**
+ * Starší produkty mají v popisu nadpis „Popis“, větu „Stav: …“ a parametry zapsané pod sebou
+ * (řádek s názvem a pod ním nadpis s hodnotou). Rozdělíme to na text, stav a úspornou tabulku parametrů.
+ * Vrací ['html' => text popisu, 'stav' => stav z textu nebo '', 'specs' => [název => hodnota]].
+ */
+function unl_description($product) {
+    $html = (string) $product->get_description();
+    $short = (string) $product->get_short_description();
+    $out = ['html' => '', 'stav' => '', 'specs' => []];
+    $stav = function ($text) use (&$out) {
+        return preg_replace_callback('/\s*\bStav:\s*([^.<\n]{2,40})\.?/u', function ($m) use (&$out) {
+            if ($out['stav'] === '') $out['stav'] = trim(wp_strip_all_tags($m[1]));
+            return '';
+        }, $text);
+    };
+    $short = $stav($short);
+    if (trim(wp_strip_all_tags($html)) === '') { $out['html'] = trim(wp_strip_all_tags($short)) !== '' ? wpautop($short) : ''; return $out; }
+    $html = wpautop($html);
+    $html = preg_replace('/^\s*<h[1-6][^>]*>\s*popis\s*<\/h[1-6]>/iu', '', $html, 1);
+    $html = preg_replace_callback('/<p[^>]*>\s*([^<]{2,40}?)\s*<\/p>\s*<h([2-6])[^>]*>(.*?)<\/h\2>/su', function ($m) use (&$out) {
+        $label = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
+        if ($label === '' || mb_strtoupper($label) !== $label) return $m[0];
+        $value = trim(wp_strip_all_tags($m[3]));
+        if ($value !== '' && !preg_match('/^[\-–—\s]+$/u', $value)) $out['specs'][mb_convert_case(mb_strtolower($label), MB_CASE_TITLE, 'UTF-8') === '' ? $label : mb_strtoupper(mb_substr(mb_strtolower($label), 0, 1)) . mb_substr(mb_strtolower($label), 1)] = $value;
+        return '';
+    }, $html);
+    $html = $stav($html);
+    $html = preg_replace('/<p[^>]*>\s*<\/p>/u', '', $html);
+    $out['html'] = trim($html);
+    return $out;
+}
 
 /* ---------- Soužití s Elementorem na stávajícím webu ---------- */
 /* Elementor Pro (Theme Builder) jinak nahradí hlavičku, patičku a šablonu produktu svými šablonami. */

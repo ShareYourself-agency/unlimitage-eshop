@@ -31,7 +31,7 @@ do_action('woocommerce_before_cart'); ?>
       <div class="t"><span class="sn">Celkem</span><span><?php wc_cart_totals_order_total_html(); ?></span></div>
       <a class="dsc fill checkout-button" href="<?php echo esc_url(wc_get_checkout_url()); ?>">Pokračovat k objednávce</a>
       <a class="dsc" href="<?php echo esc_url(unl_url('shop')); ?>">Pokračovat v nákupu</a>
-      <p>Platba okamžitým převodem, bankovním převodem nebo kartou online.</p>
+      <p>Platit můžete bankovním převodem, kartou, Apple Pay, Google Pay nebo hotově.</p>
     </div>
   </aside>
   <?php do_action('woocommerce_after_cart_table'); ?>

@@ -16,13 +16,13 @@
 .ck input:focus{border-color:var(--ink)}
 .op{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;border:1px solid var(--line);padding:18px 20px;margin-top:10px;cursor:pointer;transition:border-color .3s,background .3s}
 .op:hover{border-color:#BFB8B0}
-.op:has(input:checked){border-color:var(--ink);background:#F7F2EC}
+.op:has(input:checked){border-color:var(--ink);background:#EFE6DA}
 .op input{accent-color:var(--dark);width:16px;height:16px;margin:0}
 .op b{font-family:'Montserrat',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .op b em{font-style:normal;margin-left:10px;padding:3px 8px;background:var(--dark);color:#FFFFFF;font-size:9px}
 .op span{grid-column:2;font-size:15.500px;color:#444;line-height:1.45}
 .op strong{grid-row:1;grid-column:3;font-weight:400;font-size:16px}
-.sm{position:sticky;top:76px;background:#F7F2EC;padding:30px 30px 32px}
+.sm{position:sticky;top:76px;background:#EFE6DA;padding:30px 30px 32px}
 .sm h3{margin:0 0 8px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .sm .it .im{background:#FFFFFF}
 .sm .sum .dsc{border:1px solid var(--dark)}

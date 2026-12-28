@@ -37,10 +37,11 @@
 .fm label{display:block;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}
 .fm input,.fm select{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:17px;padding:8px 0 11px;margin-bottom:28px;outline:none;border-radius:0}
 .fm .r{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.up{display:block;border:1px solid var(--line);background:#FAF7F3;padding:30px 20px;text-align:center;margin-bottom:28px;cursor:pointer;transition:border-color .3s;font-family:'EB Garamond',serif!important;font-size:16px!important;letter-spacing:.02em!important;text-transform:none!important;color:#333!important}
+.up{display:block;border:1px solid var(--line);background:#EFE6DA;padding:30px 20px;text-align:center;margin-bottom:28px;cursor:pointer;transition:border-color .3s;font-family:'EB Garamond',serif!important;font-size:16px!important;letter-spacing:.02em!important;text-transform:none!important;color:#333!important}
 .up:hover{border-color:var(--ink)}
 .up b{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
 .fm .dsc{width:100%;padding:18px}
+.fm .fmsg{margin:14px 0 0;text-align:center;font-size:16.5px;min-height:1em}.fm .fmsg:empty{display:none}.fm .fmsg.bad{color:var(--ox)}
 .fm small{display:block;text-align:center;margin-top:18px;font-size:16px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);max-width:1160px;margin:44px auto 0;padding:0 40px}
 .three div{text-align:center;padding:10px 34px;border-right:1px solid var(--line)}
@@ -80,11 +81,13 @@
     <div class="st ln"><b>3</b><div><h3>Peníze nebo kredit</h3><p>Pojištěný svoz z celé ČR, nebo osobně v butiku.</p></div></div>
     <div class="ln" style="height:1px"></div>
   </div>
-  <form class="fm rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Odesláno, ozveme se vám'">
-    <div class="r"><div><label for="c">Co prodáváte</label><select id="c"><option>Kabelku</option><option>Hodinky</option><option>Šperk</option><option>Doplněk</option></select></div><div><label for="z">Značka a model</label><input id="z" placeholder="např. Hermès Kelly 28"></div></div>
-    <label class="up" for="fo"><b>Nahrát fotky</b>Přetáhněte sem nebo vyberte z telefonu<input id="fo" type="file" multiple accept="image/*" style="display:none"></label>
-    <div class="r"><div><label for="j">Jméno</label><input id="j" autocomplete="name"></div><div><label for="t">Telefon nebo e-mail</label><input id="t"></div></div>
+  <form class="fm rv" data-sell novalidate>
+    <div class="r"><div><label for="sc">Co prodáváte</label><select id="sc" name="typ"><option>Kabelku</option><option>Hodinky</option><option>Šperk</option><option>Doplněk</option></select></div><div><label for="sz">Značka a model</label><input id="sz" name="model" placeholder="např. Hermès Kelly 28"></div></div>
+    <label class="up" for="sf"><b>Nahrát fotky</b><span data-up>Přetáhněte sem nebo vyberte z telefonu</span><input id="sf" name="fotky" type="file" multiple accept="image/*" style="display:none"></label>
+    <div class="r"><div><label for="sj">Jméno</label><input id="sj" name="jmeno" autocomplete="name"></div><div><label for="st">Telefon nebo e-mail</label><input id="st" name="kontakt" required></div></div>
+    <input type="text" name="web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button class="dsc fill" type="submit">Chci nabídku</button>
+    <p class="fmsg" role="status" aria-live="polite"></p>
     <small>Nebo rovnou pošlete fotky na <a class="ul" href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Instagram</a> nebo <a class="ul" href="https://wa.me/420773155173" target="_blank" rel="noopener">WhatsApp</a></small>
   </form>
 </section>
@@ -92,14 +95,14 @@
 <section class="ct" style="padding-top:110px"><h2 class="rv">Tři způsoby prodeje</h2></section>
 <section class="three">
   <div class="rv"><span class="k sn">Nejrychlejší</span><h3>Výkup</h3><p>Ocenění a vyplacení za férovou cenu do 5 dnů. Expresně vyplatíme na místě ve stejný den.</p></div>
-  <div class="rv"><span class="k sn">Nejvyšší částka</span><h3>Komise</h3><p>Prodáme za vás, vyplácíme po prodeji.</p></div>
-  <div class="rv"><span class="k sn">Rovnou na další kousek</span><h3>Trade-in</h3><p>Výměna za kredit na nákup u nás.</p></div>
+  <div class="rv"><span class="k sn">Nejvyšší částka</span><h3>Komise</h3><p>O prodej se postaráme, abyste za svůj kousek dostali co nejvíce. Vyplácíme po prodeji.</p></div>
+  <div class="rv"><span class="k sn">Rovnou na další kousek</span><h3>Výměna</h3><p>Svůj kousek vyměníte za jiný. Výkupní cenu odečteme z ceny vybraného kousku.</p></div>
 </section>
 </main>
 <section class="nl">
   <span class="k sn rv">Přednostní novinky</span>
   <h2 class="rv">Buďte u nových kousků první</h2>
-  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinách a na Instagramu. Na web se dostanou až potom.</p>
+  <p class="rv">Nové kousky ukazujeme nejdřív v našich skupinkách. Na Instagram a web se dostanou později.</p>
   <div class="ch">
     <a class="rv" href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><b>Instagram</b><span>@unlimitageprague</span><em>Sledovat →</em></a>
     <a class="rv" href="https://chat.whatsapp.com/ByLZ8kzGGeaHOZUGvyNnOV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19L4 20z"/><path d="M9.300 8.800c0 3 2.600 5.600 5.600 5.600l1-1.500-2-.9-.8.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.8-.9-2-1.600.9z"/></svg><b>WhatsApp</b><span>Skupina s novinkami</span><em>Přidat se →</em></a>
@@ -110,8 +113,8 @@
 </section>
 <footer>
   <div class="ft"><div class="c">
-    <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">Volejte: +420 773 155 173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
-    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Na zakázku</a><a href="maison-prodat.html">Prodat s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a></div>
+    <div><h4>Zákazník</h4><a href="maison-butik.html">Kontakt</a><a href="https://ig.me/m/unlimitageprague" target="_blank" rel="noopener">Napsat na Instagram</a><a href="tel:+420773155173">+420&nbsp;773&nbsp;155&nbsp;173</a><a href="#">Doprava a platba</a><a href="#">Vrácení zboží</a></div>
+    <div><h4>Unlimitage</h4><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě 23</a><a href="maison-zakazka.html">Seženeme na přání</a><a href="maison-prodat.html">Prodejte s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a></div>
     <div><h4>Právní informace</h4><a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a><a href="#">Reklamace</a></div>
     <div><h4>Sledujte nás</h4><a href="https://www.instagram.com/unlimitageprague" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/ByLZ8kzGGeaHOZUGvyNnOV" target="_blank" rel="noopener">WhatsApp skupina</a><a href="https://t.me/unlimitage" target="_blank" rel="noopener">Telegram</a><a href="https://www.facebook.com/profile.php?id=100070354183798" target="_blank" rel="noopener">Facebook</a><span>Po–So 10:30–17:30</span></div>
   </div></div>

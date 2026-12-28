@@ -30,7 +30,7 @@ ui.innerHTML='<div class="ov" data-close></div>'+
 '<button type="button" class="ms" data-open="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>Hledat značku nebo model</button>'+
 '<h5>Nakupovat</h5><a href="maison-kategorie.html">Nově naskladněno</a><a href="maison-kategorie.html?g=d">Dámské</a><a href="maison-kategorie.html?g=p">Pánské</a><a href="maison-kategorie.html">Hodinky a šperky</a><a href="maison-zakazka.html">Na zakázku</a>'+
 '<h5>Značky</h5><div class="tg"><a href="maison-kategorie.html">Hermès</a><a href="maison-kategorie.html">Chanel</a><a href="maison-kategorie.html">Louis Vuitton</a><a href="maison-kategorie.html">Dior</a><a href="maison-kategorie.html">Rolex</a><a href="maison-kategorie.html">Cartier</a><a href="maison-kategorie.html">Prada</a><a href="maison-kategorie.html">Saint Laurent</a><a href="maison-kategorie.html">Všechny značky</a></div>'+
-'<h5>Unlimitage</h5><a href="maison-oblibene.html">Oblíbené</a><a href="maison-prodat.html">Prodat s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a><a href="#">O nás</a><a href="maison-butik.html">Butik a kontakt</a>'+
+'<h5>Unlimitage</h5><a href="maison-oblibene.html">Oblíbené</a><a href="maison-prodat.html">Prodejte s námi</a><a href="maison-autenticita.html">Kontrola autenticity</a><a href="#">O nás</a><a href="maison-butik.html">Butik Na Příkopě</a><a href="maison-butik.html#kontakt">Kontakty</a>'+
 '<h5>Jazyk a měna</h5><div class="sw sn"><a class="on" data-lang="cs">Česky</a><a data-lang="en">English</a><a data-lang="pl">Polski</a><i></i><a data-cur="CZK">CZK</a><a data-cur="EUR">EUR</a></div>'+
 '</div></aside>'+
 '<div class="sp" id="p-search"><div class="in"><div class="h sn"><span>Hledání</span>'+X+'</div><input id="q" type="search" placeholder="Hledat značku nebo model" autocomplete="off" aria-label="Hledat"><div class="tg" id="qt"><a>Birkin</a><a>Kelly</a><a>Classic Flap</a><a>Lady Dior</a><a>Louis Vuitton</a><a>Gucci</a></div><div class="rs" id="qr"></div></div></div>'+
@@ -85,3 +85,10 @@ document.querySelectorAll('.acc button').forEach(function(b){b.addEventListener(
 document.querySelectorAll('.acc.on .bd').forEach(function(b){b.style.maxHeight=b.scrollHeight+'px'});
 var c=document.getElementById('dust');if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var x=c.getContext('2d'),D=[],w,h;function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}rs();addEventListener('resize',rs);for(var k=0;k<40;k++)D.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,s:.00025+Math.random()*.0006,d:(Math.random()-.5)*.0003,a:.12+Math.random()*.4});(function f(){if(scrollY<innerHeight){x.clearRect(0,0,w,h);D.forEach(function(p){p.y-=p.s;p.x+=p.d;if(p.y<-.02){p.y=1.02;p.x=Math.random()}x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,6.3);x.fillStyle='rgba(255,236,205,'+p.a+')';x.fill()})}requestAnimationFrame(f)})()}
 })();
+
+/* Formulář na prodej (v prototypu jen ukázka odeslání) */
+[].forEach.call(document.querySelectorAll('form[data-sell]'),function(f){
+  var up=f.querySelector('[data-up]'),inp=f.querySelector('input[type=file]');
+  if(inp)inp.addEventListener('change',function(){if(up)up.textContent=inp.files.length?('Vybráno fotek: '+inp.files.length):'Přetáhněte sem nebo vyberte z telefonu'});
+  f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.fmsg');if(!f.kontakt.value.trim()){m.className='fmsg bad';m.textContent='Vyplňte prosím telefon nebo e-mail.';f.kontakt.focus();return}m.className='fmsg';m.textContent='Děkujeme, ozveme se vám s nabídkou.';f.querySelector('button').disabled=true});
+});

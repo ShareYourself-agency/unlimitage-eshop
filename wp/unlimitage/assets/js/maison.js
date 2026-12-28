@@ -18,7 +18,7 @@ ui.innerHTML='<div class="ov" data-close></div>'+
 '<button type="button" class="ms" data-open="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>Hledat značku nebo model</button>'+
 '<h5>Nakupovat</h5><a href="'+u.shop+'">Nově naskladněno</a><a href="'+u.damske+'">Dámské</a><a href="'+u.panske+'">Pánské</a><a href="'+u.zakazka+'">Na zakázku</a>'+
 '<h5>Značky</h5><div class="tg">'+(U.brands||[]).map(function(b){return '<a href="'+b.u+'">'+esc(b.n)+'</a>'}).join('')+'<a href="'+u.znacky+'">Všechny značky</a></div>'+
-'<h5>Unlimitage</h5><a href="'+u.oblibene+'">Oblíbené</a><a href="'+u.prodat+'">Prodat s námi</a><a href="'+u.autenticita+'">Kontrola autenticity</a><a href="'+u.onas+'">O nás</a><a href="'+u.butik+'">Butik a kontakt</a><a href="'+u.ucet+'">Můj účet</a>'+
+'<h5>Unlimitage</h5><a href="'+u.oblibene+'">Oblíbené</a><a href="'+u.prodat+'">Prodejte s námi</a><a href="'+u.autenticita+'">Kontrola autenticity</a><a href="'+u.onas+'">O nás</a><a href="'+u.butik+'">Butik Na Příkopě</a><a href="'+u.butik+'#kontakt">Kontakty</a><a href="'+u.ucet+'">Můj účet</a>'+
 '<h5>Jazyk a měna</h5><div id="msw"></div>'+
 '</div></aside>'+
 '<div class="sp" id="p-search"><div class="in"><div class="h sn"><span>Hledání</span>'+X+'</div><form action="'+u.home+'" method="get"><input id="q" name="s" type="search" placeholder="Hledat značku nebo model" autocomplete="off" aria-label="Hledat"><input type="hidden" name="post_type" value="product"></form><div class="tg" id="qt"><a>Birkin</a><a>Kelly</a><a>Classic Flap</a><a>Lady Dior</a><a>Rolex</a><a>Cartier</a></div><div class="rs" id="qr"></div></div></div>'+
@@ -80,3 +80,23 @@ $$('.acc button').forEach(function(b){b.addEventListener('click',function(){var 
 $$('.acc.on .bd').forEach(function(b){b.style.maxHeight=b.scrollHeight+'px'});
 var c=document.getElementById('dust');if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var x=c.getContext('2d'),D=[],w,h;var rs=function(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);for(var k=0;k<40;k++)D.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,s:.00025+Math.random()*.0006,d:(Math.random()-.5)*.0003,a:.12+Math.random()*.4});(function f(){if(scrollY<innerHeight){x.clearRect(0,0,w,h);D.forEach(function(p){p.y-=p.s;p.x+=p.d;if(p.y<-.02){p.y=1.02;p.x=Math.random()}x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,6.3);x.fillStyle='rgba(255,236,205,'+p.a+')';x.fill()})}requestAnimationFrame(f)})()}
 })();
+
+/* Formulář na prodej: fotky se před odesláním zmenší, poptávka odejde e-mailem do butiku. */
+[].forEach.call(document.querySelectorAll('form[data-sell]'),function(f){
+  var up=f.querySelector('[data-up]'),inp=f.querySelector('input[type=file]'),msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
+  function say(t,bad){msg.className='fmsg'+(bad?' bad':'');msg.textContent=t}
+  if(inp)inp.addEventListener('change',function(){if(up)up.textContent=inp.files.length?('Vybráno fotek: '+Math.min(inp.files.length,8)):'Přetáhněte sem nebo vyberte z telefonu'});
+  function shrink(file){return new Promise(function(ok){
+    if(!/^image\//.test(file.type)||typeof createImageBitmap!=='function'){ok(file);return}
+    createImageBitmap(file,{imageOrientation:'from-image'}).then(function(b){var s=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(function(x){ok(x||file)},'image/jpeg',.85)}).catch(function(){ok(file)})})}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    if(!f.kontakt.value.trim()){say('Vyplňte prosím telefon nebo e-mail.',true);f.kontakt.focus();return}
+    btn.disabled=true;say('Odesílám…');
+    var files=inp?[].slice.call(inp.files,0,8):[];
+    Promise.all(files.map(shrink)).then(function(blobs){
+      var d=new FormData();d.append('action','unl_sell');['typ','model','jmeno','kontakt','web'].forEach(function(k){d.append(k,f[k]?f[k].value:'')});
+      blobs.forEach(function(b,i){d.append('fotky[]',b,'fotka-'+(i+1)+'.jpg')});
+      return fetch(UNL.ajax,{method:'POST',body:d,credentials:'same-origin'})}).then(function(r){return r.json()}).then(function(r){
+        say(r.msg||'',!r.ok);if(r.ok){f.reset();if(up)up.textContent='Přetáhněte sem nebo vyberte z telefonu'}btn.disabled=false
+      }).catch(function(){say('Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na WhatsApp.',true);btn.disabled=false})});
+});

@@ -1,4 +1,4 @@
-.ah{background:#F7F2EC;text-align:center;padding:76px 24px 80px}
+.ah{background:#EFE6DA;text-align:center;padding:76px 24px 80px}
 .ah .k{font-size:11.5px;color:var(--muted)}
 .ah h1{margin:16px auto 18px;max-width:900px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(26px,3vw,44px);letter-spacing:.13em;text-transform:uppercase;line-height:1.25}
 .ah h1 span{display:inline-block;overflow:hidden;vertical-align:top}
@@ -20,7 +20,7 @@
 .cn p{margin:0;font-size:16px;color:var(--muted)}
 .cn em{font-style:normal;font-size:24px;white-space:nowrap}
 .cn small{display:block;margin-top:16px;font-size:14.5px;color:var(--muted)}
-.vs{display:grid;grid-template-columns:1fr 1fr;max-width:1160px;margin:110px auto 0;background:#F7F2EC}
+.vs{display:grid;grid-template-columns:1fr 1fr;max-width:1160px;margin:110px auto 0;background:#EFE6DA}
 .vs .tx{padding:64px 60px;align-self:center}
 .vs .k{font-size:11.5px;color:var(--muted)}
 .vs h2{margin:16px 0 14px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:.1em;text-transform:uppercase;line-height:1.3}

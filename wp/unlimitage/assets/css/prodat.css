@@ -26,10 +26,11 @@
 .fm label{display:block;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}
 .fm input,.fm select{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:17px;padding:8px 0 11px;margin-bottom:28px;outline:none;border-radius:0}
 .fm .r{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.up{display:block;border:1px solid var(--line);background:#FAF7F3;padding:30px 20px;text-align:center;margin-bottom:28px;cursor:pointer;transition:border-color .3s;font-family:'EB Garamond',serif!important;font-size:16px!important;letter-spacing:.02em!important;text-transform:none!important;color:#333!important}
+.up{display:block;border:1px solid var(--line);background:#EFE6DA;padding:30px 20px;text-align:center;margin-bottom:28px;cursor:pointer;transition:border-color .3s;font-family:'EB Garamond',serif!important;font-size:16px!important;letter-spacing:.02em!important;text-transform:none!important;color:#333!important}
 .up:hover{border-color:var(--ink)}
 .up b{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
 .fm .dsc{width:100%;padding:18px}
+.fm .fmsg{margin:14px 0 0;text-align:center;font-size:16.5px;min-height:1em}.fm .fmsg:empty{display:none}.fm .fmsg.bad{color:var(--ox)}
 .fm small{display:block;text-align:center;margin-top:18px;font-size:16px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);max-width:1160px;margin:44px auto 0;padding:0 40px}
 .three div{text-align:center;padding:10px 34px;border-right:1px solid var(--line)}

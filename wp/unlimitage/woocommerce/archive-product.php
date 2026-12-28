@@ -52,7 +52,7 @@ if ($is_brand && count($st['znacka']) > 1) $title = 'Výběr značek';
 <div class="fbar">
   <button type="button" class="fbtn" data-fp aria-controls="fp"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2h16M0 10h16" stroke="currentColor" fill="none"/><circle cx="5" cy="2" r="2" fill="var(--bg)" stroke="currentColor"/><circle cx="11" cy="10" r="2" fill="var(--bg)" stroke="currentColor"/></svg>Filtr<?php if ($chips) echo ' <b>' . count($chips) . '</b>'; ?></button>
   <span class="fcnt"><?php echo esc_html(unl_kousky($total)); ?></span>
-  <label class="fsort"><span>Řadit</span><select aria-label="Řazení" onchange="location.href=this.value"><?php foreach ($sorts as $key => $l) : ?><option value="<?php echo esc_url($url(['orderby' => $key])); ?>"<?php selected($orderby, $key); ?>><?php echo esc_html($l); ?></option><?php endforeach; ?></select></label>
+  <label class="fsort"><span>Řadit</span><select aria-label="Řazení" data-sort><?php foreach ($sorts as $key => $l) : ?><option value="<?php echo esc_url($url(['orderby' => $key])); ?>"<?php selected($orderby, $key); ?>><?php echo esc_html($l); ?></option><?php endforeach; ?></select></label>
 </div>
 <?php if ($types) : ?><nav class="ftyp" aria-label="Typ kousku"><?php foreach ($types as $slug => $label) : ?><a class="<?php echo $st['typ'] === $slug ? 'on' : ''; ?>" href="<?php echo esc_url($url(['typ' => $st['typ'] === $slug ? '' : $slug])); ?>"><?php echo esc_html($label); ?></a><?php endforeach; ?></nav><?php endif; ?>
 <?php if ($chips) : ?><div class="fchips"><?php foreach ($chips as $c) : ?><a href="<?php echo esc_url($c[1]); ?>" rel="nofollow" aria-label="Zrušit filtr <?php echo esc_attr($c[0]); ?>"><?php echo esc_html($c[0]); ?><i aria-hidden="true">×</i></a><?php endforeach; ?><?php if (count($chips) > 1) : ?><a class="all" href="<?php echo esc_url(unl_url('shop')); ?>">Zrušit vše</a><?php endif; ?></div><?php endif; ?>
@@ -97,6 +97,8 @@ function tog(on){fp.classList.toggle('on',on);document.querySelector('.fpo').cla
 document.querySelectorAll('[data-fp]').forEach(function(b){b.addEventListener('click',function(){tog(true);});});
 document.querySelectorAll('[data-fp-close]').forEach(function(b){b.addEventListener('click',function(){tog(false);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false);});
+/* Řazení: v náhledu šablony si adresa podrží parametry náhledu. */
+var so=document.querySelector('[data-sort]');if(so)so.addEventListener('change',function(){var u=new URL(so.value,location.href),c=new URL(location.href).searchParams;['customize_theme','customize_changeset_uuid'].forEach(function(k){if(c.get(k))u.searchParams.set(k,c.get(k));});location.href=u.toString();});
 var p=document.getElementById('p'),st=JSON.parse(p.dataset.steps),lb=JSON.parse(p.dataset.labels),r=p.querySelectorAll('input[type=range]'),h=p.querySelectorAll('input[type=hidden]'),o=p.querySelector('output'),bar=p.querySelector('i'),max=+r[0].max;
 function draw(){var a=+r[0].value,b=+r[1].value;bar.style.left=(a/max*100)+'%';bar.style.right=(100-b/max*100)+'%';o.textContent=(b>=max?(a?'od '+lb[a]:'Všechny ceny'):lb[a]+' – '+lb[b]);h[0].value=a?st[a]:'';h[1].value=b<max?st[b]:'';}
 r.forEach(function(x){x.addEventListener('input',function(e){var a=+r[0].value,b=+r[1].value;if(a>=b){if(e.target===r[0])r[0].value=b-1;else r[1].value=a+1;}draw();});});draw();

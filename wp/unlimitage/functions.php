@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '1.3.2');
+define('UNL_VER', '1.3.3');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -529,6 +529,8 @@ foreach ([
     'woocommerce_email_body_background_color' => '#FFFDF9',
     'woocommerce_email_text_color'            => '#2A211B',
     'woocommerce_email_footer_text_color'     => '#8A7F75',
+    'woocommerce_email_header_image_width'    => '190',
+    'woocommerce_email_header_alignment'      => 'center',
 ] as $unl_opt => $unl_val) {
     add_filter('option_' . $unl_opt, function () use ($unl_val) { return $unl_val; });
     add_filter('default_option_' . $unl_opt, function () use ($unl_val) { return $unl_val; });

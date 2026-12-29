@@ -1,0 +1,7 @@
+https://videos.pexels.com/video-files/7677321/7677321-hd_1920_1080_25fps.mp4 200 4211426
+codec_name=h264
+width=1280
+height=720
+duration=13.640000
+-rw-r--r-- 1 runner runner   75324 Dec 29 09:40 raw/bg-poster.jpg
+-rw-r--r-- 1 runner runner 1259450 Dec 29 09:40 raw/bg.mp4

@@ -11,7 +11,7 @@ Balíček obsahuje dva soubory:
 
 Šablona i plugin už na webu jsou, nic se nenahrává.
 
-- Plugin **Unlimitage Tools 1.0.2** je aktivní. Platební metoda „Okamžitý převod“ je vypnutá.
+- Plugin **Unlimitage Tools 1.0.3** je aktivní. Platební metoda „Okamžitý převod“ je vypnutá.
 - Šablona **Unlimitage** je nainstalovaná a neaktivní, web běží na Astra Child.
 - Model pro úpravu fotek je stažený v `wp-content/uploads/unlimitage-tools/`.
 - Nastavení → Unlimitage: číslo seznamu Ecomailu je vyplněné (1), klíč API chybí.

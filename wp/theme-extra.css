@@ -249,3 +249,9 @@ footer .trust img{height:15px;width:auto;display:block}
 footer .trust img[alt="Legit App"]{height:15px}
 footer .trust .pay img{height:20px}footer .trust .pay img[alt="Mastercard"]{height:28px}
 @media (max-width:900px){footer .trust{padding:22px 16px;justify-content:center}footer .trust div{flex-wrap:wrap;justify-content:center}}
+/* Hodnocení na Google v dolní části patičky */
+footer .grev{display:inline-flex;align-items:center;gap:12px;color:var(--muted);text-decoration:none;transition:color .3s}
+footer .grev:hover{color:var(--ink)}
+footer .grev b{font-family:'EB Garamond',Georgia,serif;font-size:19px;font-weight:500;letter-spacing:0;color:var(--ink);line-height:1}
+footer .grev .st{position:relative;display:block;width:86px;height:15px;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 15'%3E%3Cg%3E%3Cpath id='s' d='M7.5.8l2 4.4 4.8.5-3.6 3.2 1 4.7-4.2-2.4-4.2 2.4 1-4.7L.7 5.7l4.8-.5z'/%3E%3Cuse href='%23s' x='17.6'/%3E%3Cuse href='%23s' x='35.2'/%3E%3Cuse href='%23s' x='52.8'/%3E%3Cuse href='%23s' x='70.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 15'%3E%3Cg%3E%3Cpath id='s' d='M7.5.8l2 4.4 4.8.5-3.6 3.2 1 4.7-4.2-2.4-4.2 2.4 1-4.7L.7 5.7l4.8-.5z'/%3E%3Cuse href='%23s' x='17.6'/%3E%3Cuse href='%23s' x='35.2'/%3E%3Cuse href='%23s' x='52.8'/%3E%3Cuse href='%23s' x='70.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+footer .grev .st i{position:absolute;left:0;top:0;bottom:0;background:#B8935A}

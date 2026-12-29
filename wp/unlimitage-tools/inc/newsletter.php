@@ -22,8 +22,19 @@ add_action('admin_init', function () {
         return ['key' => $key !== '' ? $key : $old['key'], 'list' => absint($in['list'] ?? 0)];
     }]);
 });
+/* Hodnocení na Google: čísla se zadávají ručně, web je jen zobrazuje s odkazem na recenze. */
+function unlt_reviews() {
+    $o = (array) get_option('unlt_reviews', []);
+    return ['rating' => min(5, max(0, (float) ($o['rating'] ?? 0))), 'count' => absint($o['count'] ?? 0), 'url' => (string) ($o['url'] ?? '')];
+}
+add_action('admin_init', function () {
+    register_setting('unlt_settings', 'unlt_reviews', ['type' => 'array', 'sanitize_callback' => function ($in) {
+        $in = (array) $in;
+        return ['rating' => min(5, max(0, round((float) str_replace(',', '.', (string) ($in['rating'] ?? '')), 1))), 'count' => absint($in['count'] ?? 0), 'url' => esc_url_raw(trim((string) ($in['url'] ?? '')))];
+    }]);
+});
 function unlt_settings_page() {
-    $e = unlt_ecomail(); ?>
+    $e = unlt_ecomail(); $rv = unlt_reviews(); ?>
     <div class="wrap"><h1>Unlimitage</h1>
     <form method="post" action="options.php"><?php settings_fields('unlt_settings'); ?>
       <h2>Newsletter (Ecomail)</h2>
@@ -33,6 +44,13 @@ function unlt_settings_page() {
         <tr><th scope="row"><label for="unlt_list">ID seznamu kontaktů</label></th><td><input type="number" min="1" id="unlt_list" name="unlt_ecomail[list]" value="<?php echo $e['list'] ? (int) $e['list'] : ''; ?>" class="small-text"></td></tr>
       </table>
       <p><strong>Stav:</strong> <?php echo unlt_ecomail_ready() ? 'formulář se na webu zobrazuje.' : 'formulář je skrytý, dokud nevyplníte klíč i seznam.'; ?></p>
+      <h2>Hodnocení na Google</h2>
+      <p>V dolní části patičky se zobrazí hvězdičky, průměr a počet recenzí s odkazem na Google. Čísla se sama neaktualizují, upravte je tu čas od času podle profilu firmy na Googlu. Prázdný odkaz nebo nulový počet widget skryje.</p>
+      <table class="form-table" role="presentation">
+        <tr><th scope="row"><label for="unlt_rv_rating">Průměrné hodnocení</label></th><td><input type="text" inputmode="decimal" id="unlt_rv_rating" name="unlt_reviews[rating]" value="<?php echo $rv['rating'] ? esc_attr(number_format($rv['rating'], 1, ',', '')) : ''; ?>" class="small-text" placeholder="4,9"></td></tr>
+        <tr><th scope="row"><label for="unlt_rv_count">Počet recenzí</label></th><td><input type="number" min="0" id="unlt_rv_count" name="unlt_reviews[count]" value="<?php echo $rv['count'] ? (int) $rv['count'] : ''; ?>" class="small-text"></td></tr>
+        <tr><th scope="row"><label for="unlt_rv_url">Odkaz na recenze</label></th><td><input type="url" id="unlt_rv_url" name="unlt_reviews[url]" value="<?php echo esc_attr($rv['url']); ?>" class="regular-text code"></td></tr>
+      </table>
       <h2>Platba převodem a QR kód</h2>
       <p>Číslo účtu a IBAN pro QR platbu se berou z nastavení <a href="<?php echo esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=bacs')); ?>">WooCommerce → Platby → Bankovní převod</a>. Okamžitý převod se zapíná <a href="<?php echo esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=unl_instant')); ?>">tamtéž</a>.</p>
       <?php submit_button('Uložit'); ?>

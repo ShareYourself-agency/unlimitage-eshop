@@ -1,0 +1,25 @@
+name: fetch-video
+on:
+  push:
+    branches: [assets]
+    paths: [video.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p raw
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          url=$(head -1 video.txt)
+          code=$(curl -sL -A "$UA" -o /tmp/src.mp4 "$url" -w "%{http_code}")
+          { echo "$url $code $(stat -c %s /tmp/src.mp4)"; ffprobe -v error -show_entries format=duration:stream=width,height,codec_name -of default=nw=1 /tmp/src.mp4; } | tee raw/video-log.txt
+          [ "$code" = "200" ] || exit 1
+          ffmpeg -v error -y -i /tmp/src.mp4 -an -vf "scale=1280:-2" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart raw/bg.mp4
+          ffmpeg -v error -y -ss 1 -i /tmp/src.mp4 -frames:v 1 -vf "scale=1600:-2" -q:v 4 raw/bg-poster.jpg
+          ls -la raw/bg.mp4 raw/bg-poster.jpg | tee -a raw/video-log.txt
+          git config user.name "Share Yourself"; git config user.email "tomas@shareyourself.cz"
+          git add raw && git commit -qm "video na pozadí [skip ci]" && git push

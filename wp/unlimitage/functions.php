@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '1.2.6');
+define('UNL_VER', '1.3.0');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -520,3 +520,34 @@ function unl_filter_state() {
 function unl_kousky($n) {
     return number_format_i18n($n) . ' ' . ($n === 1 ? 'kousek' : ($n >= 2 && $n <= 4 ? 'kousky' : 'kousků'));
 }
+
+/* ---------- E-maily k objednávce ve vzhledu webu ----------
+   Platí jen s touto šablonou; nastavení WooCommerce v databázi se nemění. */
+foreach ([
+    'woocommerce_email_base_color'            => '#4E3B2F',
+    'woocommerce_email_background_color'      => '#F8F4EE',
+    'woocommerce_email_body_background_color' => '#FFFDF9',
+    'woocommerce_email_text_color'            => '#2A211B',
+    'woocommerce_email_footer_text_color'     => '#8A7F75',
+] as $unl_opt => $unl_val) {
+    add_filter('option_' . $unl_opt, function () use ($unl_val) { return $unl_val; });
+    add_filter('default_option_' . $unl_opt, function () use ($unl_val) { return $unl_val; });
+}
+add_filter('option_woocommerce_email_header_image', function () { return UNL_IMG . 'logo.png'; });
+add_filter('default_option_woocommerce_email_header_image', function () { return UNL_IMG . 'logo.png'; });
+add_filter('option_woocommerce_email_footer_text', function () {
+    return 'UNLIMITAGE Prague · Na Příkopě 23, Pánská pasáž, Praha 1 · +420 773 155 173 · Po–So 10:30–17:30';
+});
+add_filter('woocommerce_email_styles', function ($css) {
+    return $css . '
+#template_header_image img{max-width:190px;height:auto;margin:0 auto}
+#template_container{border:1px solid #E2D9CC!important;border-radius:0!important;box-shadow:none!important}
+#template_header{border-radius:0!important}
+#template_header h1,#header_wrapper h1{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;font-size:19px!important;letter-spacing:.12em!important;text-transform:uppercase!important;line-height:1.5!important;text-shadow:none!important}
+#body_content_inner,#body_content p,#body_content li,#body_content td,#body_content th{font-family:Georgia,"Times New Roman",serif!important;font-size:15px;line-height:1.65}
+#body_content h2,#body_content h3{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;font-size:13px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#2A211B!important}
+#body_content table.td,#body_content .td{border-color:#E2D9CC!important}
+#body_content a{color:#4E3B2F}
+#template_footer #credit,#template_footer p{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif!important;font-size:11px!important;letter-spacing:.06em;line-height:1.7}
+';
+}, 20);

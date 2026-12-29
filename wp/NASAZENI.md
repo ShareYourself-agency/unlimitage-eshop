@@ -7,6 +7,30 @@ Balíček obsahuje dva soubory:
 
 Šablona funguje i bez pluginu, jen bez uvedených funkcí. Vyžaduje WooCommerce, PHP 7.4 a novější (vyvíjeno na 8.3).
 
+## Stav k 29. 12. 2026
+
+Šablona i plugin už na webu jsou, nic se nenahrává.
+
+- Plugin **Unlimitage Tools 1.0.1** je aktivní. Platební metoda „Okamžitý převod“ je vypnutá.
+- Šablona **Unlimitage** je nainstalovaná a neaktivní, web běží na Astra Child.
+- Model pro úpravu fotek je stažený v `wp-content/uploads/unlimitage-tools/`.
+- Nastavení → Unlimitage: číslo seznamu Ecomailu je vyplněné (1), klíč API chybí.
+- WooCommerce → Platby → Bankovní převod: není vyplněný žádný účet.
+
+### Zbývá ke spuštění
+
+1. Vyplnit účet a IBAN u metody Bankovní převod.
+2. Vložit klíč API Ecomailu do Nastavení → Unlimitage.
+3. Ráno po noční záloze (3–5 h) aktivovat šablonu Unlimitage.
+4. Hummingbird → Clear all cache.
+5. Zapnout „Okamžitý převod“ ve WooCommerce → Nastavení → Platby.
+6. Zkušební objednávka kartou (Comgate) a převodem, zkontrolovat oba e-maily, objednávky zrušit.
+7. Apple Pay a Google Pay jsou zapnuté v Comgate i ve WooPayments. Nechat jen jednu cestu, jinak se v pokladně nabízejí dvakrát.
+
+Vrácení zpět: Vzhled → Šablony → aktivovat Astra Child a vymazat mezipaměť. Šablona nic nemaže ani nepřepisuje.
+
+E-maily k objednávce mají s novou šablonou barvy a logo webu. Řeší to filtry v `functions.php`, nastavení WooCommerce v databázi se nemění.
+
 ## Co šablona na webu nemění
 
 - Produkty, kategorie, objednávky, zákazníci ani nastavení WooCommerce.

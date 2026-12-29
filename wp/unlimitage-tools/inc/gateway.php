@@ -36,12 +36,35 @@ add_filter('woocommerce_available_payment_gateways', function ($g) {
     return $g;
 }, 99);
 
+/** Účet pro měnu objednávky: podle kódu měny v názvu účtu (např. „Unlimitage EUR“), jinak první v seznamu. */
+function unlt_pick_account($accounts, $currency) {
+    $accounts = array_values(array_filter($accounts, 'is_array'));
+    if (!$accounts) return null;
+    foreach ($accounts as $a) {
+        if ($currency && stripos((string) ($a['account_name'] ?? ''), $currency) !== false) return $a;
+    }
+    return $accounts[0];
+}
+/** IBAN z českého čísla účtu ve tvaru [předčíslí-]číslo/kód banky. Vrací '' pokud číslo nejde přečíst. */
+function unlt_cz_iban($number, $code = '') {
+    $number = preg_replace('/\s+/', '', $number);
+    if (strpos($number, '/') !== false) list($number, $code) = explode('/', $number, 2);
+    $code = preg_replace('/\D/', '', $code);
+    $prefix = '';
+    if (strpos($number, '-') !== false) list($prefix, $number) = explode('-', $number, 2);
+    if (!preg_match('/^\d{4}$/', $code) || !preg_match('/^\d{2,10}$/', $number) || !preg_match('/^\d{0,6}$/', $prefix)) return '';
+    $bban = $code . str_pad($prefix, 6, '0', STR_PAD_LEFT) . str_pad($number, 10, '0', STR_PAD_LEFT);
+    $rest = 0;
+    foreach (str_split($bban . '123500') as $d) $rest = ($rest * 10 + (int) $d) % 97; // CZ = 12 35, kontrolní číslice 00
+    return 'CZ' . str_pad((string) (98 - $rest), 2, '0', STR_PAD_LEFT) . $bban;
+}
+
 /** Údaje pro QR platbu (formát SPD) k objednávce placené převodem. Vrací null, pokud chybí IBAN. */
 function unlt_qr_payment($order) {
     if (!$order || !in_array($order->get_payment_method(), ['bacs', 'unl_instant'], true) || $order->is_paid()) return null;
-    $accounts = (array) get_option('woocommerce_bacs_accounts', []);
-    $acc = $accounts ? reset($accounts) : null;
+    $acc = unlt_pick_account((array) get_option('woocommerce_bacs_accounts', []), $order->get_currency());
     $iban = $acc ? strtoupper(preg_replace('/\s+/', '', (string) ($acc['iban'] ?? ''))) : '';
+    if (!$iban && $acc) $iban = unlt_cz_iban((string) ($acc['account_number'] ?? ''), (string) ($acc['sort_code'] ?? ''));
     if (!$iban) return null;
     $vs = preg_replace('/\D/', '', (string) $order->get_order_number());
     $spd = 'SPD*1.0*ACC:' . $iban . '*AM:' . number_format((float) $order->get_total(), 2, '.', '') . '*CC:' . $order->get_currency() . ($vs ? '*X-VS:' . substr($vs, 0, 10) : '') . '*MSG:UNLIMITAGE ' . $order->get_order_number();

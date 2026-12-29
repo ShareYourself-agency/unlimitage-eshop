@@ -11,15 +11,15 @@ Balíček obsahuje dva soubory:
 
 Šablona i plugin už na webu jsou, nic se nenahrává.
 
-- Plugin **Unlimitage Tools 1.0.1** je aktivní. Platební metoda „Okamžitý převod“ je vypnutá.
+- Plugin **Unlimitage Tools 1.0.2** je aktivní. Platební metoda „Okamžitý převod“ je vypnutá.
 - Šablona **Unlimitage** je nainstalovaná a neaktivní, web běží na Astra Child.
 - Model pro úpravu fotek je stažený v `wp-content/uploads/unlimitage-tools/`.
 - Nastavení → Unlimitage: číslo seznamu Ecomailu je vyplněné (1), klíč API chybí.
-- WooCommerce → Platby → Bankovní převod: není vyplněný žádný účet.
+- WooCommerce → Platby → Bankovní převod: jsou vyplněné tři účty (CZK, EUR, PLN). QR platba vybere účet podle měny objednávky; u korunového účtu bez IBAN si ho dopočítá z čísla účtu.
 
 ### Zbývá ke spuštění
 
-1. Vyplnit účet a IBAN u metody Bankovní převod.
+1. Zkontrolovat, že název každého účtu u metody Bankovní převod obsahuje kód měny (CZK, EUR, PLN).
 2. Vložit klíč API Ecomailu do Nastavení → Unlimitage.
 3. Ráno po noční záloze (3–5 h) aktivovat šablonu Unlimitage.
 4. Hummingbird → Clear all cache.

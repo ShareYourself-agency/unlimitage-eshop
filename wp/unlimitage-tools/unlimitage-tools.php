@@ -3,13 +3,13 @@
  * Plugin Name: Unlimitage Tools
  * Description: Funkce e-shopu UNLIMITAGE Prague: okamžitý převod s QR platbou, hlídání slevy, rychlé přidání kousku s úpravou fotek a přihlášení k newsletteru (Ecomail).
  * Author: Share Yourself
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('UNLT_VER', '1.0.1');
+define('UNLT_VER', '1.0.2');
 define('UNLT_DIR', plugin_dir_path(__FILE__));
 define('UNLT_URL', plugin_dir_url(__FILE__));
 

@@ -22,6 +22,7 @@ def body(html):
     for a, b in LINKS:
         m = m.replace('href="%s#' % a, 'href="%s#' % php(b)).replace('href="%s"' % a, 'href="%s"' % php(b))
     m = m.replace('src="img/', 'src="<?php echo UNL_IMG; ?>')
+    m = m.replace('poster="img/', 'poster="<?php echo UNL_IMG; ?>')
     return m
 os.makedirs(T + '/parts', exist_ok=True)
 for src, key in PAGES.items():
@@ -54,7 +55,7 @@ open(T + '/assets/css/maison.css', 'w', encoding='utf-8').write(css)
 used = set()
 for f in glob.glob(T + '/parts/*.php') + glob.glob(T + '/assets/js/*.js') + glob.glob(T + '/assets/css/*.css') + glob.glob(T + '/*.php'):
     s = open(f, encoding='utf-8').read()
-    used |= set(re.findall(r"(?:UNL_IMG; \?>|\.\./img/)([\w.-]+\.(?:webp|png|jpg))", s))
+    used |= set(re.findall(r"(?:UNL_IMG; \?>|\.\./img/)([\w.-]+\.(?:webp|png|jpg|mp4))", s))
     used |= {x + '.webp' for x in re.findall(r"\['((?:k|c)-\d+)'", s)}
 for n in sorted(used):
     if os.path.exists(SRC + '/img/' + n): shutil.copy(SRC + '/img/' + n, T + '/assets/img/' + n)

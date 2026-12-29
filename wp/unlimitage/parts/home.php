@@ -34,7 +34,7 @@
 
 <section id="sluzby">
   <div class="numw" id="numw"><div class="pin">
-    <video autoplay muted loop playsinline preload="metadata" poster="img/e-butik.webp"><source src="https://videos.pexels.com/video-files/7677321/7677321-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
+    <video autoplay muted loop playsinline preload="metadata" poster="<?php echo UNL_IMG; ?>bg-poster.jpg"><source src="<?php echo UNL_IMG; ?>bg.mp4" type="video/mp4"></video>
     <div class="nin">
       <div class="nl2"><i class="bar2" id="nbar"></i><span class="k sn">Proč nakupovat u nás</span><a>Záruka originality</a><a>Rychlé vyplacení</a><a>1000+ kousků skladem</a></div>
       <div class="nst">

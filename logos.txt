@@ -15,3 +15,4 @@ patek-philippe|Patek Philippe logo
 omega|Omega logo watches
 goyard|Goyard logo
 fendi|Fendi logo
+# 2

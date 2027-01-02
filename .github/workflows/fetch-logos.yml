@@ -1,0 +1,16 @@
+name: fetch-logos
+on:
+  push:
+    branches: [assets]
+    paths: [logos.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 fetch_logos.py
+          git config user.name "Share Yourself"; git config user.email "tomas@shareyourself.cz"
+          git add raw && git commit -qm "loga značek [skip ci]" && git push

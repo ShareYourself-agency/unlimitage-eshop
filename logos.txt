@@ -1,0 +1,17 @@
+hermes|Hermès logo
+chanel|Chanel logo
+dior|Dior logo
+louis-vuitton|Louis Vuitton logo
+rolex|Rolex logo
+cartier|Cartier logo
+gucci|Gucci logo
+celine|Celine logo
+van-cleef|Van Cleef Arpels logo
+saint-laurent|Saint Laurent logo
+prada|Prada logo
+bottega-veneta|Bottega Veneta logo
+balenciaga|Balenciaga logo
+patek-philippe|Patek Philippe logo
+omega|Omega logo watches
+goyard|Goyard logo
+fendi|Fendi logo

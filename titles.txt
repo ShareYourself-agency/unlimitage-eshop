@@ -1,3 +1,2 @@
-hermes|Hermes wordmark.svg
-rolex|Rolex wordmark logo.svg
-bottega-veneta|Logo of Bottega Veneta.svg
+burberry|Burberry Logo.svg;Burberry logo.svg;Burberry wordmark.svg;Burberry Logo 2023.svg;Burberry (2018).svg
+tiffany|Tiffany & Co. logo.svg;Tiffany and Co. logo.svg;Tiffany Logo.svg;Tiffany & Co logo.svg;Tiffany & Co.svg;TiffanyLogo.svg

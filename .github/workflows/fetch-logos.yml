@@ -2,7 +2,7 @@ name: fetch-logos
 on:
   push:
     branches: [assets]
-    paths: [logos.txt]
+    paths: [logos.txt, titles.txt]
 permissions:
   contents: write
 jobs:
@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - run: |
-          python3 fetch_logos.py
+          if git diff --name-only HEAD~1 | grep -q titles.txt; then python3 fetch_titles.py; else python3 fetch_logos.py; fi
           git config user.name "Share Yourself"; git config user.email "tomas@shareyourself.cz"
           git add raw && git commit -qm "loga značek [skip ci]" && git push

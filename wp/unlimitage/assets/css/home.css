@@ -121,3 +121,11 @@
 .fm .fmsg{margin:14px 0 0;text-align:center;font-size:16.5px;min-height:1em}.fm .fmsg:empty{display:none}.fm .fmsg.bad{color:var(--ox)}
 .fm small{display:block;text-align:center;margin-top:18px;font-size:16px}
 @media (max-width:900px){.sell{grid-template-columns:1fr;gap:44px;padding:64px 16px}.fm .r{grid-template-columns:1fr;gap:0}}
+.bwall{display:grid;grid-template-columns:repeat(6,1fr);max-width:1240px;margin:46px auto 0;padding:0 40px;gap:0}
+.bwall a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding:14px;border:1px solid var(--line);margin:0 -1px -1px 0;text-align:center;transition:background .4s var(--ease),color .4s var(--ease)}
+.bwall a span{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.bwall a img{max-width:62%;max-height:42%;width:auto;height:auto;object-fit:contain;transition:filter .4s var(--ease)}
+.bwall a:hover{background:var(--ink);color:var(--bg);z-index:1}
+.bwall a:hover img{filter:invert(1)}
+.bwall a.all span{color:var(--muted);text-decoration:underline;text-underline-offset:4px}.bwall a.all:hover span{color:var(--bg)}
+@media (max-width:900px){.bwall{grid-template-columns:repeat(3,1fr);padding:0 16px;margin-top:30px}.bwall a{padding:8px}.bwall a span{font-size:9.5px;letter-spacing:.12em}}

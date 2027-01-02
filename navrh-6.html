@@ -132,6 +132,14 @@
 .fm .fmsg{margin:14px 0 0;text-align:center;font-size:16.5px;min-height:1em}.fm .fmsg:empty{display:none}.fm .fmsg.bad{color:var(--ox)}
 .fm small{display:block;text-align:center;margin-top:18px;font-size:16px}
 @media (max-width:900px){.sell{grid-template-columns:1fr;gap:44px;padding:64px 16px}.fm .r{grid-template-columns:1fr;gap:0}}
+.bwall{display:grid;grid-template-columns:repeat(6,1fr);max-width:1240px;margin:46px auto 0;padding:0 40px;gap:0}
+.bwall a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding:14px;border:1px solid var(--line);margin:0 -1px -1px 0;text-align:center;transition:background .4s var(--ease),color .4s var(--ease)}
+.bwall a span{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.bwall a img{max-width:62%;max-height:42%;width:auto;height:auto;object-fit:contain;transition:filter .4s var(--ease)}
+.bwall a:hover{background:var(--ink);color:var(--bg);z-index:1}
+.bwall a:hover img{filter:invert(1)}
+.bwall a.all span{color:var(--muted);text-decoration:underline;text-underline-offset:4px}.bwall a.all:hover span{color:var(--bg)}
+@media (max-width:900px){.bwall{grid-template-columns:repeat(3,1fr);padding:0 16px;margin-top:30px}.bwall a{padding:8px}.bwall a span{font-size:9.5px;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -168,17 +176,26 @@
 </div></section>
 
 <section class="ct" style="padding-top:70px"><h2 class="rv">Nakupujte podle značky</h2></section>
-<div class="brw rv"><button type="button" class="ar l" aria-label="Předchozí značky" onclick="var s=document.getElementById('brs');s.scrollBy({left:-(s.firstElementChild.offsetWidth+28),behavior:'smooth'})">←</button><button type="button" class="ar r" aria-label="Další značky" onclick="var s=document.getElementById('brs');s.scrollBy({left:s.firstElementChild.offsetWidth+28,behavior:'smooth'})">→</button>
-<div class="brs" id="brs">
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-hermes.webp" alt="Detail kabelky Hermès Birkin" loading="lazy"></div><h3>Hermès</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-chanel.webp" alt="Detail prošívané kůže Chanel" loading="lazy"></div><h3>Chanel</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-dior.webp" alt="Detail plátna Dior Oblique" loading="lazy"></div><h3>Dior</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-louis-vuitton.webp" alt="Detail plátna Louis Vuitton Monogram" loading="lazy"></div><h3>Louis Vuitton</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-rolex.webp" alt="Hodinky Rolex Datejust" loading="lazy"></div><h3>Rolex</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-cartier.webp" alt="Hodinky Cartier Panthère" loading="lazy"></div><h3>Cartier</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-gucci.webp" alt="Detail plátna Gucci GG Supreme" loading="lazy"></div><h3>Gucci</h3><span class="ul">Objevit</span></a>
-  <a class="br" href="maison-kategorie.html"><div class="ph f"><img src="img/b-celine.webp" alt="Detail plátna Celine Triomphe" loading="lazy"></div><h3>Celine</h3><span class="ul">Objevit</span></a>
-</div></div>
+<div class="bwall rv" id="bwall">
+  <a href="maison-kategorie.html"><span>Hermès</span></a>
+  <a href="maison-kategorie.html"><span>Chanel</span></a>
+  <a href="maison-kategorie.html"><span>Dior</span></a>
+  <a href="maison-kategorie.html"><span>Louis Vuitton</span></a>
+  <a href="maison-kategorie.html"><span>Rolex</span></a>
+  <a href="maison-kategorie.html"><span>Cartier</span></a>
+  <a href="maison-kategorie.html"><span>Gucci</span></a>
+  <a href="maison-kategorie.html"><span>Celine</span></a>
+  <a href="maison-kategorie.html"><span>Van Cleef &amp; Arpels</span></a>
+  <a href="maison-kategorie.html"><span>Saint Laurent</span></a>
+  <a href="maison-kategorie.html"><span>Prada</span></a>
+  <a href="maison-kategorie.html"><span>Bottega Veneta</span></a>
+  <a href="maison-kategorie.html"><span>Balenciaga</span></a>
+  <a href="maison-kategorie.html"><span>Patek Philippe</span></a>
+  <a href="maison-kategorie.html"><span>Omega</span></a>
+  <a href="maison-kategorie.html"><span>Goyard</span></a>
+  <a href="maison-kategorie.html"><span>Fendi</span></a>
+  <a class="all" href="maison-kategorie.html"><span>Všechny značky</span></a>
+</div>
 
 <section id="sluzby">
   <div class="numw" id="numw"><div class="pin">

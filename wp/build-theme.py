@@ -42,6 +42,7 @@ for src, key in PAGES.items():
                 href = "<?php echo esc_url(unl_cat_url('%s')); ?>" % slug if slug else m.group(1)
                 return '<a class="br" href="%s">%s<h3>%s</h3>' % (href, m.group(2), m.group(3))
             b = re.sub(r'<a class="br" href="([^"]*)">(.*?)<h3>([^<]*)</h3>', brand, b)
+            b = re.sub(r'<div class="bwall rv" id="bwall">.*?\n</div>', '<?php unl_brand_wall(); ?>', b, flags=re.S)
             b = b.replace('href="#vyber"', 'href="#vyber"')
         if key == 'oblibene':
             b = re.sub(r'<div class="sel" data-products="4"[^>]*></div>', '<div class="sel"><?php echo unl_products([\'limit\' => 4, \'orderby\' => \'rand\']); ?></div>', b)

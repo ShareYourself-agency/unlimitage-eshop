@@ -1,112 +1,32 @@
 [
  {
-  "slug": "chanel",
+  "slug": "hermes",
   "n": "t0",
-  "title": "File:Chanel logo.svg",
+  "title": "File:Hermes wordmark.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 3000,
-  "h": 500,
-  "page": "https://commons.wikimedia.org/wiki/File:Chanel_logo.svg"
+  "w": 1325,
+  "h": 233,
+  "page": "https://commons.wikimedia.org/wiki/File:Hermes_wordmark.svg"
  },
  {
-  "slug": "dior",
+  "slug": "rolex",
   "n": "t0",
-  "title": "File:Dior Logo.svg",
+  "title": "File:Rolex wordmark logo.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 300,
-  "h": 130,
-  "page": "https://commons.wikimedia.org/wiki/File:Dior_Logo.svg"
+  "w": 102,
+  "h": 18,
+  "page": "https://commons.wikimedia.org/wiki/File:Rolex_wordmark_logo.svg"
  },
  {
-  "slug": "gucci",
+  "slug": "bottega-veneta",
   "n": "t0",
-  "title": "File:1960s Gucci Logo.svg",
+  "title": "File:Logo of Bottega Veneta.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 413,
-  "h": 286,
-  "page": "https://commons.wikimedia.org/wiki/File:1960s_Gucci_Logo.svg"
- },
- {
-  "slug": "gucci",
-  "n": "t1",
-  "title": "File:Gucci Logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 936,
-  "h": 150,
-  "page": "https://commons.wikimedia.org/wiki/File:Gucci_Logo.svg"
- },
- {
-  "slug": "gucci",
-  "n": "t2",
-  "title": "File:Gucci logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 512,
-  "h": 526,
-  "page": "https://commons.wikimedia.org/wiki/File:Gucci_logo.svg"
- },
- {
-  "slug": "saint-laurent",
-  "n": "t0",
-  "title": "File:Saint Laurent logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 512,
-  "h": 50,
-  "page": "https://commons.wikimedia.org/wiki/File:Saint_Laurent_logo.svg"
- },
- {
-  "slug": "prada",
-  "n": "t0",
-  "title": "File:Prada-Logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 512,
-  "h": 79,
-  "page": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg"
- },
- {
-  "slug": "prada",
-  "n": "t1",
-  "title": "File:Prada Logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 512,
-  "h": 79,
-  "page": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg"
- },
- {
-  "slug": "omega",
-  "n": "t0",
-  "title": "File:Omega Logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 318,
-  "h": 169,
-  "page": "https://commons.wikimedia.org/wiki/File:Omega_Logo.svg"
- },
- {
-  "slug": "omega",
-  "n": "t1",
-  "title": "File:Omega logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 202,
-  "h": 79,
-  "page": "https://commons.wikimedia.org/wiki/File:Omega_logo.svg"
- },
- {
-  "slug": "goyard",
-  "n": "t0",
-  "title": "File:Goyard logo.svg",
-  "mime": "image/svg+xml",
-  "license": "Public domain",
-  "w": 2500,
-  "h": 483,
-  "page": "https://commons.wikimedia.org/wiki/File:Goyard_wordmark.svg"
+  "w": 1560,
+  "h": 137,
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Bottega_Veneta.svg"
  }
 ]

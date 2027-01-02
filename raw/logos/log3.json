@@ -1,32 +1,32 @@
 [
  {
-  "slug": "hermes",
+  "slug": "burberry",
   "n": "t0",
-  "title": "File:Hermes wordmark.svg",
+  "title": "File:Burberry Logo.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 1325,
-  "h": 233,
-  "page": "https://commons.wikimedia.org/wiki/File:Hermes_wordmark.svg"
+  "w": 412,
+  "h": 65,
+  "page": "https://commons.wikimedia.org/wiki/File:Burberry_Logo.svg"
  },
  {
-  "slug": "rolex",
-  "n": "t0",
-  "title": "File:Rolex wordmark logo.svg",
+  "slug": "burberry",
+  "n": "t1",
+  "title": "File:Burberry wordmark.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 102,
-  "h": 18,
-  "page": "https://commons.wikimedia.org/wiki/File:Rolex_wordmark_logo.svg"
+  "w": 1285,
+  "h": 103,
+  "page": "https://commons.wikimedia.org/wiki/File:Burberry_wordmark.svg"
  },
  {
-  "slug": "bottega-veneta",
+  "slug": "tiffany",
   "n": "t0",
-  "title": "File:Logo of Bottega Veneta.svg",
+  "title": "File:Tiffany Logo.svg",
   "mime": "image/svg+xml",
   "license": "Public domain",
-  "w": 1560,
-  "h": 137,
-  "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Bottega_Veneta.svg"
+  "w": 800,
+  "h": 97,
+  "page": "https://commons.wikimedia.org/wiki/File:Tiffany_Logo.svg"
  }
 ]

@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('UNL_VER', '1.4.0');
+define('UNL_VER', '1.4.1');
 define('UNL_URI', get_template_directory_uri());
 define('UNL_IMG', UNL_URI . '/assets/img/');
 define('UNL_IG', 'https://ig.me/m/unlimitageprague');
@@ -555,8 +555,8 @@ add_filter('woocommerce_email_styles', function ($css) {
 }, 20);
 
 /* ---------- Zeď značek na úvodu ----------
-   Značky se berou z e-shopu (nejvíc kousků první). Když v šabloně existuje
-   assets/img/logo-<slug>.svg nebo .png, zobrazí se logo, jinak název písmem webu. */
+   Značky se berou z e-shopu. Logo se zobrazí, když je pro značku záznam
+   v assets/img/logos.json a soubor existuje; jinak název písmem webu. */
 function unl_brand_wall($limit = 17) {
     $all = unl_brand_list(0);
     if (!$all) return;
@@ -572,15 +572,18 @@ function unl_brand_wall($limit = 17) {
     foreach ($all as $t) { if (count($brands) >= $limit) break; if (!isset($used[$t->term_id])) { $brands[] = $t; $used[$t->term_id] = 1; } }
     $brands = array_slice($brands, 0, $limit);
     $dir = get_template_directory() . '/assets/img/';
+    $logos = is_file($dir . 'logos.json') ? (array) json_decode((string) file_get_contents($dir . 'logos.json'), true) : [];
     echo '<div class="bwall rv" id="bwall">';
     foreach ($brands as $b) {
-        $logo = '';
-        foreach (['svg', 'png'] as $ext) {
-            if (is_file($dir . 'logo-' . $b->slug . '.' . $ext)) { $logo = UNL_IMG . 'logo-' . $b->slug . '.' . $ext; break; }
-        }
         $link = get_term_link($b);
         if (is_wp_error($link)) continue;
-        echo '<a href="' . esc_url($link) . '" aria-label="' . esc_attr($b->name) . '">' . ($logo ? '<img src="' . esc_url($logo) . '" alt="' . esc_attr($b->name) . '" loading="lazy">' : '<span>' . esc_html($b->name) . '</span>') . '</a>';
+        $n = strtolower(remove_accents($b->name)); $img = '';
+        foreach ($logos as $key => $l) {
+            if (strpos($n, $key) !== false && !empty($l['file']) && is_file($dir . $l['file'])) {
+                $img = '<img src="' . esc_url(UNL_IMG . $l['file']) . '" alt="' . esc_attr($b->name) . '" style="width:' . (int) $l['w'] . '%" loading="lazy">'; break;
+            }
+        }
+        echo '<a href="' . esc_url($link) . '" aria-label="' . esc_attr($b->name) . '">' . ($img ?: '<span>' . esc_html($b->name) . '</span>') . '</a>';
     }
     echo '<a class="all" href="' . esc_url(unl_url('shop')) . '"><span>Všechny značky</span></a></div>';
 }

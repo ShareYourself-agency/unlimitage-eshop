@@ -61,4 +61,7 @@ for f in glob.glob(T + '/parts/*.php') + glob.glob(T + '/assets/js/*.js') + glob
 for n in sorted(used):
     if os.path.exists(SRC + '/img/' + n): shutil.copy(SRC + '/img/' + n, T + '/assets/img/' + n)
     else: print('chybí obrázek', n)
+import glob as _g, shutil as _s
+for _f in _g.glob('../img/logo-*.svg') + ['../img/logos.json']:
+    _s.copy(_f, T + '/assets/img/')
 print('hotovo:', len(used), 'obrázků')

@@ -135,9 +135,9 @@
 .bwall{display:grid;grid-template-columns:repeat(6,1fr);max-width:1240px;margin:46px auto 0;padding:0 40px;gap:0}
 .bwall a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding:14px;border:1px solid var(--line);margin:0 -1px -1px 0;text-align:center;transition:background .4s var(--ease),color .4s var(--ease)}
 .bwall a span{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
-.bwall a img{max-width:62%;max-height:42%;width:auto;height:auto;object-fit:contain;transition:filter .4s var(--ease)}
+.bwall a img{display:block;height:auto;max-height:46%;object-fit:contain;filter:brightness(0);opacity:.88;transition:filter .4s var(--ease),opacity .4s var(--ease)}
 .bwall a:hover{background:var(--ink);color:var(--bg);z-index:1}
-.bwall a:hover img{filter:invert(1)}
+.bwall a:hover img{filter:brightness(0) invert(1);opacity:1}
 .bwall a.all span{color:var(--muted);text-decoration:underline;text-underline-offset:4px}.bwall a.all:hover span{color:var(--bg)}
 @media (max-width:900px){.bwall{grid-template-columns:repeat(3,1fr);padding:0 16px;margin-top:30px}.bwall a{padding:8px}.bwall a span{font-size:9.5px;letter-spacing:.12em}}
 </style>
@@ -177,23 +177,23 @@
 
 <section class="ct" style="padding-top:70px"><h2 class="rv">Nakupujte podle značky</h2></section>
 <div class="bwall rv" id="bwall">
-  <a href="maison-kategorie.html"><span>Hermès</span></a>
-  <a href="maison-kategorie.html"><span>Chanel</span></a>
-  <a href="maison-kategorie.html"><span>Dior</span></a>
-  <a href="maison-kategorie.html"><span>Louis Vuitton</span></a>
-  <a href="maison-kategorie.html"><span>Rolex</span></a>
-  <a href="maison-kategorie.html"><span>Cartier</span></a>
-  <a href="maison-kategorie.html"><span>Gucci</span></a>
-  <a href="maison-kategorie.html"><span>Celine</span></a>
-  <a href="maison-kategorie.html"><span>Van Cleef &amp; Arpels</span></a>
-  <a href="maison-kategorie.html"><span>Saint Laurent</span></a>
-  <a href="maison-kategorie.html"><span>Prada</span></a>
-  <a href="maison-kategorie.html"><span>Bottega Veneta</span></a>
-  <a href="maison-kategorie.html"><span>Balenciaga</span></a>
-  <a href="maison-kategorie.html"><span>Patek Philippe</span></a>
-  <a href="maison-kategorie.html"><span>Omega</span></a>
-  <a href="maison-kategorie.html"><span>Goyard</span></a>
-  <a href="maison-kategorie.html"><span>Fendi</span></a>
+  <a href="maison-kategorie.html" aria-label="Hermès"><img src="img/logo-hermes.svg" alt="Hermès" style="width:59%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Chanel"><img src="img/logo-chanel.svg" alt="Chanel" style="width:60%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Dior"><img src="img/logo-dior.svg" alt="Dior" style="width:37%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Louis Vuitton"><img src="img/logo-louis-vuitton.svg" alt="Louis Vuitton" style="width:72%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Rolex"><img src="img/logo-rolex.svg" alt="Rolex" style="width:58%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Cartier"><img src="img/logo-cartier.svg" alt="Cartier" style="width:46%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Gucci"><img src="img/logo-gucci.svg" alt="Gucci" style="width:61%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Celine"><img src="img/logo-celine.svg" alt="Celine" style="width:54%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Van Cleef &amp; Arpels"><img src="img/logo-van-cleef.svg" alt="Van Cleef &amp; Arpels" style="width:72%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Saint Laurent"><img src="img/logo-saint-laurent.svg" alt="Saint Laurent" style="width:72%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Prada"><img src="img/logo-prada.svg" alt="Prada" style="width:63%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Bottega Veneta"><img src="img/logo-bottega.svg" alt="Bottega Veneta" style="width:72%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Balenciaga"><img src="img/logo-balenciaga.svg" alt="Balenciaga" style="width:72%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Patek Philippe"><img src="img/logo-patek.svg" alt="Patek Philippe" style="width:49%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Omega"><img src="img/logo-omega.svg" alt="Omega" style="width:34%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Goyard"><img src="img/logo-goyard.svg" alt="Goyard" style="width:56%" loading="lazy"></a>
+  <a href="maison-kategorie.html" aria-label="Fendi"><img src="img/logo-fendi.svg" alt="Fendi" style="width:32%" loading="lazy"></a>
   <a class="all" href="maison-kategorie.html"><span>Všechny značky</span></a>
 </div>
 

@@ -1,10 +1,3 @@
-hermes|Hermès logo.svg;Hermes logo.svg;Hermès.svg;Hermès Paris logo.svg;Hermès Logo.svg;Hermes Paris.svg
-chanel|Chanel logo.svg;Chanel logo interlocking cs.svg;Chanel wordmark.svg;Chanel Logo.svg;Chanel logo-no words.svg
-dior|Dior Logo.svg;Dior logo.svg;Christian Dior Logo.svg;Dior wordmark.svg;Christian Dior SE logo.svg
-rolex|Rolex logo.svg;Rolex wordmark.svg;Rolex Logo.svg;Logo da Rolex.svg;Rolex.svg
-gucci|Gucci logo.svg;Gucci Logo.svg;1960s Gucci Logo.svg;Gucci wordmark.svg;Gucci logo (2).svg
-saint-laurent|Saint Laurent logo.svg;Yves Saint Laurent Logo.svg;Saint Laurent Paris logo.svg;YSL Logo.svg;Saint Laurent Logo.svg;Yves Saint Laurent Logo2.svg
-prada|Prada-Logo.svg;Prada logo.svg;Prada Logo.svg;Prada.svg
-bottega-veneta|Bottega Veneta logo.svg;Bottega Veneta.svg;Bottega Veneta Logo.svg;Bottega Veneta wordmark.svg
-omega|Omega Logo.svg;Omega logo.svg;Omega SA logo.svg;Omega wordmark.svg;OMEGA Logo.svg
-goyard|Goyard logo.svg;Goyard Logo.svg;Maison Goyard logo.svg;Goyard.svg
+hermes|Hermes wordmark.svg
+rolex|Rolex wordmark logo.svg
+bottega-veneta|Logo of Bottega Veneta.svg
